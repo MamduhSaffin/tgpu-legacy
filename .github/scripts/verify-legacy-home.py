@@ -36,7 +36,7 @@ destinations = {
     "https://tgpugulf.com/",
     "https://os.tgpu.my/",
     "https://tgpu.tech/",
-    "https://tgpu.tech/business-os/",
+    "https://os.tgpu.tech/",
     "https://os.tgpugulf.com/",
     "https://gccmarketentry.me/",
     "https://www.linkedin.com/in/muhammad-mamduh/",
