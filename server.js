@@ -33,6 +33,15 @@ app.use((req, res, next) => {
   next();
 });
 
+app.get('/posthog-config.js', (req, res) => {
+  res.type('application/javascript').send(
+    `window.__POSTHOG_CONFIG__ = ${JSON.stringify({
+      token: process.env.POSTHOG_PROJECT_TOKEN,
+      host: process.env.POSTHOG_HOST,
+    })};`
+  );
+});
+
 app.use(
   express.static(__dirname, {
     dotfiles: 'ignore',

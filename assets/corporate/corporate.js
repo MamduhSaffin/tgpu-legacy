@@ -1,6 +1,20 @@
 document.documentElement.classList.add('js-ready');
 
 (() => {
+  const captureEvent = (event, properties) => window.posthog?.capture(event, properties);
+  const corporateLogger = {
+    info: (body, attributes) =>
+      window.posthog?.captureLog?.({
+        body,
+        level: 'info',
+        attributes: { logger_name: 'corporate_interactions', ...attributes },
+      }),
+  };
+  const productProperties = (card) => ({
+    product_category: card.dataset.category,
+    product_domain: card.dataset.domain,
+  });
+
   // 1. Legacy bookmark redirect compatibility
   const classSectionBookmarks = new Set(['#register', '#pricing', '#faq', '#international', '#ssm']);
   function openClassSection() {
@@ -125,6 +139,12 @@ document.documentElement.classList.add('js-ready');
       if (countEl) {
         countEl.textContent = String(visible);
       }
+      const filterProperties = {
+        portfolio_category: cat,
+        visible_product_count: visible,
+      };
+      captureEvent('portfolio_filter_selected', filterProperties);
+      corporateLogger.info('portfolio filter selected', filterProperties);
     });
   });
 
@@ -154,6 +174,9 @@ document.documentElement.classList.add('js-ready');
     if (modalDesc) modalDesc.textContent = card.dataset.details || '';
     if (modalDomain) modalDomain.textContent = card.dataset.domain || '';
     if (modalLink) modalLink.href = card.dataset.url || '#';
+    const properties = productProperties(card);
+    captureEvent('product_details_opened', properties);
+    corporateLogger.info('product details opened', properties);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     if (modalClose) modalClose.focus();
@@ -169,6 +192,28 @@ document.documentElement.classList.add('js-ready');
   document.querySelectorAll('.product-detail-btn').forEach((btn) => {
     btn.addEventListener('click', () => openProductModal(btn));
   });
+
+  document.querySelectorAll('.product-visit-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      const card = link.closest('.product-card');
+      if (card) {
+        const properties = productProperties(card);
+        captureEvent('product_live_site_opened', properties);
+        corporateLogger.info('product live site opened', properties);
+      }
+    });
+  });
+
+  if (modalLink) {
+    modalLink.addEventListener('click', () => {
+      const card = lastTrigger?.closest('.product-card');
+      if (card) {
+        const properties = productProperties(card);
+        captureEvent('product_live_site_opened', properties);
+        corporateLogger.info('product live site opened', properties);
+      }
+    });
+  }
 
   if (modalClose) modalClose.addEventListener('click', closeProductModal);
   if (modal) {
@@ -215,6 +260,10 @@ document.documentElement.classList.add('js-ready');
       }
 
       if (!valid) return;
+
+      const enquiryProperties = { enquiry_topic: topicInput.value };
+      captureEvent('corporate_enquiry_prepared', enquiryProperties);
+      corporateLogger.info('corporate enquiry prepared', enquiryProperties);
 
       const subject = encodeURIComponent(`[TGPU Legacy] ${topicInput.value} — ${nameInput.value.trim()}`);
       const body = encodeURIComponent(
