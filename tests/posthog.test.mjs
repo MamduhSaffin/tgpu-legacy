@@ -106,7 +106,7 @@ test('first visit requires consent, sends an allowlisted payload, and captures o
 test('localized pages retain the consented browser and session with only coarse referrer data', () => {
   const browserStorage = storage([[choice, 'granted']]);
   const tabStorage = storage();
-  const first = browser({ url: 'https://tgpu.my/ar.html', referrer: 'https://www.linkedin.com/private?q=personal', browserStorage, tabStorage });
+  const first = browser({ url: 'https://tgpu.my/ar', referrer: 'https://www.linkedin.com/private?q=personal', browserStorage, tabStorage });
   const next = browser({ url: 'https://tgpu.my/ms.html?utm_campaign=personal', browserStorage, tabStorage });
   const firstEvent = first.requests[0].body;
   const nextEvent = next.requests[0].body;
@@ -137,6 +137,7 @@ test('privacy preferences, internal traffic, development and unapproved routes f
     { doNotTrack: 'yes' },
     { url: 'https://tgpu.my/admin/' },
     { url: 'https://tgpu.my/privacy.html' },
+    { url: 'https://tgpu.my/privacy-ar' },
     { url: 'https://admin.tgpu.my/' },
     { url: 'https://project.pages.dev/' },
     { url: 'http://localhost:3000/' },

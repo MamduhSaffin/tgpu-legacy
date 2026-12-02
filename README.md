@@ -116,14 +116,22 @@ For internal browser profiles, set `tgpu-analytics-consent-v1` to `internal`
 in local storage for the production origin before using the homepage.
 
 Express serves `/posthog-config.js` from runtime variables. For static
-Cloudflare Workers, Cloudflare Pages and GitHub Pages, run
+Cloudflare Pages and GitHub Pages, run
 `npm run build` with the authorized production `POSTHOG_PROJECT_TOKEN` and
 `POSTHOG_HOST` in the build environment, then publish the generated
 `posthog-config.js` alongside the existing site artifact. The authorized US
 capture host is `https://us.i.posthog.com`. Missing or invalid settings
 generate an empty config and disable capture. GitHub Pages obtains the values
 from repository Actions variables. Keep management keys out of this build.
-The Worker and Pages previews remain disabled by the hostname allowlist.
+For the existing `tgpu-main` Worker pipeline, `npm run build:worker` stages
+the public artifact in `dist/site` using the repository's asset-only Worker
+configuration and current clean URL behavior. Set that command in Workers
+Builds before its deploy or preview command. Non-main Workers Builds receive
+an empty browser config. Worker and Pages previews are also excluded by the
+browser hostname allowlist. The Workers Builds logs for the original repair
+preview reported a frozen lockfile mismatch because the earlier wizard
+commit added a dependency without updating `bun.lock`. The repair removes
+that unused SDK.
 
 Run `npm run lint`, `npm test`, and `npm run build` before release. Use a
 mocked capture endpoint for browser validation. On production, inspect the

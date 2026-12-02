@@ -1,3 +1,5 @@
 .env
 
 /posthog-config.js
+
+/dist/

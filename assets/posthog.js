@@ -3,10 +3,15 @@
   const route = new Map([
     ['/', '/'],
     ['/index.html', '/'],
+    ['/ms', '/ms.html'],
     ['/ms.html', '/ms.html'],
+    ['/ar', '/ar.html'],
     ['/ar.html', '/ar.html'],
+    ['/privacy', null],
     ['/privacy.html', null],
+    ['/privacy-ms', null],
     ['/privacy-ms.html', null],
+    ['/privacy-ar', null],
     ['/privacy-ar.html', null],
   ]);
   const choiceKey = 'tgpu-analytics-consent-v1';
