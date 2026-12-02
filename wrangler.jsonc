@@ -6,6 +6,7 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "none"
   },
+  "previews": {},
   "observability": {
     "enabled": true,
     "head_sampling_rate": 1,
