@@ -1,15 +1,7 @@
 document.documentElement.classList.add('js-ready');
 
 (() => {
-  const captureEvent = (event, properties) => window.posthog?.capture(event, properties);
-  const corporateLogger = {
-    info: (body, attributes) =>
-      window.posthog?.captureLog?.({
-        body,
-        level: 'info',
-        attributes: { logger_name: 'corporate_interactions', ...attributes },
-      }),
-  };
+  const captureEvent = (event, properties) => window.tgpuAnalytics?.captureInteraction(event, properties);
   const productProperties = (card) => ({
     product_category: card.dataset.category,
     product_domain: card.dataset.domain,
@@ -139,12 +131,7 @@ document.documentElement.classList.add('js-ready');
       if (countEl) {
         countEl.textContent = String(visible);
       }
-      const filterProperties = {
-        portfolio_category: cat,
-        visible_product_count: visible,
-      };
-      captureEvent('portfolio_filter_selected', filterProperties);
-      corporateLogger.info('portfolio filter selected', filterProperties);
+      captureEvent('portfolio_filter_selected', { portfolio_category: cat });
     });
   });
 
@@ -174,10 +161,8 @@ document.documentElement.classList.add('js-ready');
     if (modalDesc) modalDesc.textContent = card.dataset.details || '';
     if (modalDomain) modalDomain.textContent = card.dataset.domain || '';
     if (modalLink) modalLink.href = card.dataset.url || '#';
-    const properties = productProperties(card);
-    captureEvent('product_details_opened', properties);
-    corporateLogger.info('product details opened', properties);
     modal.hidden = false;
+    captureEvent('product_details_opened', productProperties(card));
     document.body.style.overflow = 'hidden';
     if (modalClose) modalClose.focus();
   }
@@ -197,9 +182,7 @@ document.documentElement.classList.add('js-ready');
     link.addEventListener('click', () => {
       const card = link.closest('.product-card');
       if (card) {
-        const properties = productProperties(card);
-        captureEvent('product_live_site_opened', properties);
-        corporateLogger.info('product live site opened', properties);
+        captureEvent('product_live_site_clicked', productProperties(card));
       }
     });
   });
@@ -208,9 +191,7 @@ document.documentElement.classList.add('js-ready');
     modalLink.addEventListener('click', () => {
       const card = lastTrigger?.closest('.product-card');
       if (card) {
-        const properties = productProperties(card);
-        captureEvent('product_live_site_opened', properties);
-        corporateLogger.info('product live site opened', properties);
+        captureEvent('product_live_site_clicked', productProperties(card));
       }
     });
   }
@@ -234,6 +215,9 @@ document.documentElement.classList.add('js-ready');
   // 8. Corporate Enquiry Form Validation & Submission
   const form = document.getElementById('corporate-enquiry-form');
   if (form) {
+    const emailLaunch = document.getElementById('feedback-mailto');
+    emailLaunch?.addEventListener('click', () => captureEvent('enquiry_started'));
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const nameInput = form.querySelector('#enquiry-name');
@@ -261,16 +245,11 @@ document.documentElement.classList.add('js-ready');
 
       if (!valid) return;
 
-      const enquiryProperties = { enquiry_topic: topicInput.value };
-      captureEvent('corporate_enquiry_prepared', enquiryProperties);
-      corporateLogger.info('corporate enquiry prepared', enquiryProperties);
-
       const subject = encodeURIComponent(`[TGPU Legacy] ${topicInput.value} — ${nameInput.value.trim()}`);
       const body = encodeURIComponent(
         `Name: ${nameInput.value.trim()}\nOrganization: ${form.querySelector('#enquiry-org').value.trim() || '-'}\nEmail: ${emailVal}\nTopic: ${topicInput.value}\n\n${msgInput.value.trim()}`
       );
       const mailtoHref = `mailto:mamduh@tgpu.my?subject=${subject}&body=${body}`;
-      const emailLaunch = document.getElementById('feedback-mailto');
       if (emailLaunch) emailLaunch.href = mailtoHref;
       if (feedback) {
         feedback.hidden = false;

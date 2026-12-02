@@ -8,6 +8,7 @@ import { posthogBrowserConfig, posthogConfigScript } from '../src/posthog-config
 const source = readFileSync(new URL('../assets/posthog.js', import.meta.url), 'utf8');
 const config = { token: 'phc_MockOnly', host: 'https://us.i.posthog.com' };
 const choice = 'tgpu-analytics-consent-v1';
+const interactions = 'tgpu-analytics-interactions-v1';
 
 function storage(entries) {
   const items = new Map(entries);
@@ -26,6 +27,7 @@ function browser({
   tabStorage = storage(),
   navigator = {},
   doNotTrack,
+  standalone = false,
 } = {}) {
   const requests = [];
   const listeners = new Map();
@@ -52,6 +54,7 @@ function browser({
       localStorage: browserStorage,
       sessionStorage: tabStorage,
       doNotTrack,
+      matchMedia: () => ({ matches: standalone }),
       addEventListener: (name, handler) => windowEvents.set(name, handler),
     },
     crypto: { randomUUID },
@@ -66,6 +69,7 @@ function browser({
     load,
     accept: () => listeners.get(accept)?.(),
     decline: () => listeners.get(decline)?.(),
+    capture: (eventName, properties) => context.window.tgpuAnalytics?.captureInteraction(eventName, properties),
     updateConsent: () => windowEvents.get('storage')?.({ key: choice }),
   };
 }
@@ -148,4 +152,41 @@ test('privacy preferences, internal traffic, development and unapproved routes f
     const page = browser({ browserStorage: storage([[choice, 'granted']]), ...options });
     assert.equal(page.requests.length, 0, JSON.stringify(options));
   }
+});
+
+
+test('existing pageview consent requires a new choice for interaction events', () => {
+  const browserStorage = storage([[choice, 'granted']]);
+  const page = browser({ browserStorage });
+  page.capture('enquiry_started');
+  assert.deepEqual(page.requests.map(request => request.body.event), ['$pageview']);
+
+  page.accept();
+  page.capture('enquiry_started', { email: 'private@example.test', message: 'private' });
+  page.capture('product_details_opened', { product_category: 'living', product_domain: 'optic.tgpu.my', name: 'private' });
+  page.capture('product_live_site_clicked', { product_category: 'living', product_domain: 'private.example' });
+  page.capture('enquiry_completed');
+  assert.deepEqual(page.requests.map(request => request.body.event), ['$pageview', 'enquiry_started', 'product_details_opened']);
+  assert.doesNotMatch(JSON.stringify(page.requests), /private/);
+
+  page.decline();
+  page.capture('enquiry_started');
+  assert.equal(browserStorage.getItem(interactions), null);
+  assert.equal(page.requests.length, 3);
+});
+
+test('corrupt session data recovers and standalone mode only adds coarse context', () => {
+  const page = browser({
+    url: 'https://tgpu.my/ar?utm_source=instagram&utm_medium=social&patient_name=private',
+    browserStorage: storage([[choice, 'granted']]),
+    tabStorage: storage([['tgpu-analytics-session-v1', 'invalid JSON']]),
+    standalone: true,
+  });
+  const { body } = page.requests[0];
+  assert.equal(body.properties.app_name, 'TGPU Legacy');
+  assert.equal(body.properties.app_domain, 'tgpu.my');
+  assert.equal(body.properties.language, 'ar');
+  assert.equal(body.properties.platform, 'standalone');
+  assert.equal(body.properties.traffic_source, 'instagram');
+  assert.doesNotMatch(JSON.stringify(body), /patient_name|private/);
 });

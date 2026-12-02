@@ -15,10 +15,21 @@
     ['/privacy-ar.html', null],
   ]);
   const choiceKey = 'tgpu-analytics-consent-v1';
+  const interactionsKey = 'tgpu-analytics-interactions-v1';
+  const languages = { '/': 'en', '/ms.html': 'ms', '/ar.html': 'ar' };
+  const categories = new Set(['commerce', 'gcc', 'living']);
+  const productDomains = new Set([
+    'bakes.tgpu.my', 'community.tgpu.my', 'connect.tgpugulf.com',
+    'healthcare.tgpu.tech', 'match.tgpugulf.com', 'niaga.tgpu.my',
+    'optic.tgpu.my', 'satu.tgpu.my', 'teman.tgpu.my',
+  ]);
   const visitorKey = 'tgpu-analytics-browser-v1';
   const sessionKey = 'tgpu-analytics-session-v1';
   const channels = new Map([
     ['linkedin', 'social'],
+    ['facebook', 'social'],
+    ['instagram', 'social'],
+    ['tiktok', 'social'],
     ['whatsapp', 'messaging'],
     ['email', 'email'],
     ['youtube', 'video'],
@@ -27,6 +38,8 @@
   const campaigns = new Set(['legacy-hq', 'niaga', 'teman-haramain', 'healthcare-b2b', 'amanah-os', 'matchos']);
   const referrers = new Map([
     ['linkedin.com', 'linkedin'], ['lnkd.in', 'linkedin'],
+    ['facebook.com', 'facebook'], ['fb.me', 'facebook'],
+    ['instagram.com', 'instagram'], ['tiktok.com', 'tiktok'],
     ['whatsapp.com', 'whatsapp'], ['wa.me', 'whatsapp'],
     ['youtube.com', 'youtube'], ['youtu.be', 'youtube'],
     ['google.com', 'google'], ['google.com.my', 'google'],
@@ -91,31 +104,35 @@
     }
   }
 
-  let sent = false;
-  function capturePageview() {
-    const page = route.get(pathname);
-    if (!page || sent || browserStorage.getItem(choiceKey) !== 'granted') return;
+  const page = route.get(pathname);
+  function capture(eventName, properties = {}) {
+    if (!page) return;
     try {
+      if (browserStorage.getItem(choiceKey) !== 'granted') return;
       const now = Date.now();
-      const saved = JSON.parse(tabStorage.getItem(sessionKey) ?? 'null');
-      const newSession = !saved?.id || now - saved.lastSeen >= 30 * 60 * 1000;
+      let saved;
+      try {
+        saved = JSON.parse(tabStorage.getItem(sessionKey) ?? 'null');
+      } catch {
+        // Recover from unreadable data left by the same origin.
+      }
+      const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+      const newSession = !uuid.test(saved?.id ?? '') || !Number.isFinite(saved?.lastSeen) ||
+        saved.lastSeen > now || now - saved.lastSeen >= 30 * 60 * 1000;
       const session = newSession ? { id: crypto.randomUUID(), acquisition: acquisition(), landing_page: page } : saved;
       // Revalidate persisted data before it can enter an event.
       const traffic = session.acquisition ?? {};
       const source = traffic.traffic_source;
       const allowedSource = channels.has(source) || [...referrers.values(), 'direct', 'other_referral'].includes(source);
       const validUtm = channels.has(source) && source === traffic.utm_source && channels.get(source) === traffic.utm_medium;
-      const uuid = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
       const savedVisitor = browserStorage.getItem(visitorKey);
       const visitor = uuid.test(savedVisitor ?? '') ? savedVisitor : crypto.randomUUID();
-      if (!uuid.test(session.id)) return;
       browserStorage.setItem(visitorKey, visitor);
       tabStorage.setItem(sessionKey, JSON.stringify({ ...session, lastSeen: now }));
-      sent = true;
 
       const event = {
         api_key: config.token,
-        event: '$pageview',
+        event: eventName,
         distinct_id: visitor,
         properties: {
           $process_person_profile: false,
@@ -125,9 +142,16 @@
           $pathname: page,
           $current_url: location.origin + page,
           product: 'legacy_hq',
+          app_name: 'TGPU Legacy',
+          app_domain: hostname,
+          division: 'legacy',
+          language: languages[page],
+          platform: window.matchMedia('(display-mode: standalone)').matches ||
+            navigator.standalone === true ? 'standalone' : 'web',
           environment: 'production',
           landing_page: ['/', '/ms.html', '/ar.html'].includes(session.landing_page) ? session.landing_page : page,
           traffic_source: allowedSource ? source : 'unknown',
+          ...properties,
           ...(validUtm ? { utm_source: source, utm_medium: traffic.utm_medium } : {}),
           ...(validUtm && campaigns.has(traffic.utm_campaign) ? { utm_campaign: traffic.utm_campaign } : {}),
         },
@@ -141,9 +165,40 @@
         referrerPolicy: 'no-referrer',
         keepalive: true,
       }).catch(() => {});
+      return true;
     } catch {
       // Storage, crypto or networking restrictions leave the current page usable.
     }
+  }
+
+  let sent = false;
+  function capturePageview() {
+    if (!sent && capture('$pageview')) sent = true;
+  }
+
+  if (page) {
+    window.tgpuAnalytics = Object.freeze({
+      captureInteraction(eventName, properties = {}) {
+        try {
+          if (browserStorage.getItem(interactionsKey) !== 'granted') return;
+          if (eventName === 'enquiry_started') {
+            capture(eventName);
+          } else if (eventName === 'portfolio_filter_selected') {
+            const category = properties.portfolio_category;
+            if (category === 'all' || categories.has(category)) {
+              capture(eventName, { portfolio_category: category });
+            }
+          } else if (eventName === 'product_details_opened' || eventName === 'product_live_site_clicked') {
+            const { product_category, product_domain } = properties;
+            if (categories.has(product_category) && productDomains.has(product_domain)) {
+              capture(eventName, { product_category, product_domain });
+            }
+          }
+        } catch {
+          // Analytics preferences may be unavailable in restricted browsers.
+        }
+      },
+    });
   }
 
   function showChoice() {
@@ -151,11 +206,15 @@
     settings.hidden = choice === 'internal';
     accept.setAttribute('aria-pressed', String(choice === 'granted'));
     decline.setAttribute('aria-pressed', String(choice === 'denied'));
-    if (choice !== 'granted') clearIdentifiers();
+    if (choice !== 'granted') {
+      browserStorage.removeItem(interactionsKey);
+      clearIdentifiers();
+    }
   }
 
   accept.addEventListener('click', () => {
     if (browserStorage.getItem(choiceKey) === 'internal') return;
+    browserStorage.setItem(interactionsKey, 'granted');
     browserStorage.setItem(choiceKey, 'granted');
     showChoice();
     capturePageview();

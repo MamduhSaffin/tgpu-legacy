@@ -106,9 +106,13 @@ The Malay, English and Arabic homepages follow the approved cream, green and gol
 
 The corporate homepages on `https://tgpu.my` can send a single PostHog
 pageview after the visitor opts in. The three privacy pages provide the same
-preference controls and send no pageviews. The integration uses no SDK,
-replay, autocapture, error tracking or person profiles. It sends only fixed
-route and campaign values and coarse referrer categories. Country reporting
+preference controls and send no events. The browser sends a fixed event and
+property allowlist directly to PostHog project 763571 in the US. It uses no SDK,
+replay, autocapture, error tracking or person profiles. Events include the
+application, public route, language, web or standalone mode, and coarse
+attribution. Previously granted consent still covers pageviews. The visitor
+must choose Allow again after reading the updated notice to enable interaction
+analytics. Declining clears both permissions and the stored analytics IDs. Country reporting
 uses Cloudflare Web Analytics. A random browser identifier is stored after
 opt-in, and each tab session expires after 30 minutes of inactivity.
 Withdrawal, Global Privacy Control, and Do Not Track suppress forwarding.
@@ -134,9 +138,13 @@ commit added a dependency without updating `bun.lock`. The repair removes
 that unused SDK.
 
 Run `npm run lint`, `npm test`, and `npm run build` before release. Use a
-mocked capture endpoint for browser validation. On production, inspect the
-config status and MIME type without logging its contents. Check the matching
-Worker version and wait for genuine opted-in events before claiming coverage.
+mocked capture endpoint for browser validation. On production, check the
+config status and MIME type without logging its contents. Confirm the matching
+Worker version and that requests are absent before consent. Check the capture
+response and query the destination project to confirm delivery. Use a
+separately named verification event for test visits and exclude it from
+business insights. Keep the version active before the rollout as the rollback
+target in Cloudflare Workers Deployments.
 If CSP is managed at the edge, verify the authorized ingestion origin against
 the existing policy before enabling the build configuration.
 
@@ -177,9 +185,14 @@ page. Keep appointments and other patient workflows outside analytics.
 A demo host uses a separate environment and never contributes to production
 conversions.
 
+HQ records `portfolio_filter_selected`, `product_details_opened`,
+`product_live_site_clicked`, and `enquiry_started`. The last event records
+when the visitor chooses to open an email draft. Only an authoritative intake
+system can confirm enquiry receipt. The browser sends no form contents.
+
 For UTM links use lowercase values. The source and medium pairs are
-`linkedin/social`, `whatsapp/messaging`, `email/email`,
-`youtube/video`, and `partner/referral`. Approved campaign slugs are
+`linkedin/social`, `facebook/social`, `instagram/social`, `tiktok/social`,
+`whatsapp/messaging`, `email/email`, `youtube/video`, and `partner/referral`. Approved campaign slugs are
 `legacy-hq`, `niaga`, `teman-haramain`, `healthcare-b2b`,
 `amanah-os`, and `matchos`. Avoid names, personal identifiers,
 referral IDs and lead details in all campaign parameters.
