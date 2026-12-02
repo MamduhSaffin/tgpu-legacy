@@ -7,12 +7,13 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('Static site ready')\"",
-    "lint": "node --check server.js && node --check assets/corporate/corporate.js && node --check assets/legacy-corporate.js"
+    "build": "node scripts/build-posthog-config.mjs",
+    "lint": "node --check server.js && node --check assets/posthog.js && node --check src/posthog-config.mjs && node --check assets/corporate/corporate.js && node --check assets/legacy-corporate.js",
+    "test": "node --test tests/posthog.test.mjs",
+    "build:worker": "node scripts/build-worker-assets.mjs"
   },
   "dependencies": {
-    "express": "^4.21.2",
-    "posthog-js": "^1.368.0"
+    "express": "^4.21.2"
   },
   "devDependencies": {
     "sharp": "^0.35.5"

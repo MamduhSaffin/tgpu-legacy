@@ -1,6 +1,7 @@
 import express from 'express';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { posthogConfigScript } from './src/posthog-config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
@@ -34,12 +35,10 @@ app.use((req, res, next) => {
 });
 
 app.get('/posthog-config.js', (req, res) => {
-  res.type('application/javascript').send(
-    `window.__POSTHOG_CONFIG__ = ${JSON.stringify({
-      token: process.env.POSTHOG_PROJECT_TOKEN,
-      host: process.env.POSTHOG_HOST,
-    })};`
-  );
+  res.set('Cache-Control', 'no-store')
+    .set('X-Content-Type-Options', 'nosniff')
+    .type('application/javascript')
+    .send(posthogConfigScript(process.env));
 });
 
 app.use(
