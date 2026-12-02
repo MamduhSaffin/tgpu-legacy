@@ -16,3 +16,9 @@ jobs:
         run: python3 .github/scripts/verify-legacy-home.py
       - name: Check class bookmark script syntax
         run: node --check assets/legacy-corporate.js
+
+      - name: Verify opt-in analytics and static configuration build
+        run: |
+          npm run lint
+          npm test
+          npm run build

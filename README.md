@@ -101,3 +101,83 @@ The Malay, English and Arabic homepages follow the approved cream, green and gol
 - `classes.html`, `classes-en.html` and `classes-ar.html` preserve the full existing class offering, teacher information, fees, FAQs and WhatsApp registration. Previous homepage bookmarks for registration, fees, FAQ, international and SSM content route to the matching class page.
 - Artwork in `assets/legacy/` is illustrative, inspired by the approved design; it is not a photograph of the actual teacher, students or Surau Tok Guru Pulau Ubi. Community avatars are SVG geometry and contain no portraits.
 - The learning hub and TGPU Naturals keep their existing routes. Publishing remains GitHub Pages from the repository root; no build step is needed.
+
+### Headquarters analytics
+
+The corporate homepages on `https://tgpu.my` can send a single PostHog
+pageview after the visitor opts in. The three privacy pages provide the same
+preference controls and send no pageviews. The integration uses no SDK,
+replay, autocapture, error tracking or person profiles. It sends only fixed
+route and campaign values and coarse referrer categories. Country reporting
+uses Cloudflare Web Analytics. A random browser identifier is stored after
+opt-in, and each tab session expires after 30 minutes of inactivity.
+Withdrawal, Global Privacy Control, and Do Not Track suppress forwarding.
+For internal browser profiles, set `tgpu-analytics-consent-v1` to `internal`
+in local storage for the production origin before using the homepage.
+
+Express serves `/posthog-config.js` from runtime variables. For static
+Cloudflare Workers, Cloudflare Pages and GitHub Pages, run
+`npm run build` with the authorized production `POSTHOG_PROJECT_TOKEN` and
+`POSTHOG_HOST` in the build environment, then publish the generated
+`posthog-config.js` alongside the existing site artifact. The authorized US
+capture host is `https://us.i.posthog.com`. Missing or invalid settings
+generate an empty config and disable capture. GitHub Pages obtains the values
+from repository Actions variables. Keep management keys out of this build.
+The Worker and Pages previews remain disabled by the hostname allowlist.
+
+Run `npm run lint`, `npm test`, and `npm run build` before release. Use a
+mocked capture endpoint for browser validation. On production, inspect the
+config status and MIME type without logging its contents. Check the matching
+Worker version and wait for genuine opted-in events before claiming coverage.
+If CSP is managed at the edge, verify the authorized ingestion origin against
+the existing policy before enabling the build configuration.
+
+The HQ Worker is `tgpu-main`. On 2 December 2026 the custom domain served the
+same homepage bytes as revision `6d32b9a` and returned 404 for the
+config URL, even though the PostHog setup had merged after that revision
+and GitHub Pages builds had succeeded. GitHub Pages success is insufficient
+evidence of promotion to the custom-domain Worker. The existing Worker
+version was `cbd94b87-0bed-4f27-bcd9-3a83d35e60c9` at inspection.
+Preserve the version active immediately before a rollout so it can be
+restored using the existing Worker rollback procedure. For GitHub Pages,
+revert the merged change and let its deployment workflow republish.
+
+#### Commercial measurement contract
+
+Use the production hostname, product, environment and an allowlisted event
+name on every commercial event. Never forward contact details, free-text
+fields, clinical data, credentials, payment details or raw transaction IDs.
+Use coarse campaign categories only. A production conversion requires
+authoritative evidence from that product's live workflow.
+
+| Event | Evidence |
+| --- | --- |
+| `business_enquiry_initiated` | An eligible visitor opens the business contact channel. |
+| `business_enquiry_received`, `partnership_enquiry_received` | The intake service durably accepts the business request and records its category. |
+| `demo_requested` | The business demo request is durably submitted. |
+| `demo_request_confirmed` | The scheduling or intake service records confirmation. |
+| `merchant_onboarding_completed`, `provider_onboarding_completed` | The service confirms the corresponding business onboarding transition. |
+| `subscription_started` | The billing service verifies the subscription became active. |
+| `payment_checkout_started` | A live checkout is created by the checkout service. |
+| `payment_completed` | The existing transaction handler verifies and persists a live payment. Emit once per transaction using that workflow's idempotency mechanism. |
+
+For NIAGA, a merchant's verification of a direct bank transfer is a
+merchant-reported state. It does not establish payment processed or received
+by TGPU, or subscription revenue. For Healthcare, a `mailto:` link only
+supports enquiry initiation, and then only from an approved business-only
+page. Keep appointments and other patient workflows outside analytics.
+A demo host uses a separate environment and never contributes to production
+conversions.
+
+For UTM links use lowercase values. The source and medium pairs are
+`linkedin/social`, `whatsapp/messaging`, `email/email`,
+`youtube/video`, and `partner/referral`. Approved campaign slugs are
+`legacy-hq`, `niaga`, `teman-haramain`, `healthcare-b2b`,
+`amanah-os`, and `matchos`. Avoid names, personal identifiers,
+referral IDs and lead details in all campaign parameters.
+
+Use two consecutive 24-hour windows in Asia/Kuala_Lumpur in the
+[TGPU Growth Intelligence dashboard](https://us.posthog.com/project/763571/dashboard/2441977).
+Read Cloudflare edge HTTP requests and browser visits/pageviews from their
+respective datasets. Use the project pageview trend for capture health.
+Mark conversion and attribution coverage unavailable until verified.

@@ -7,8 +7,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('Static site ready')\"",
-    "lint": "node --check server.js && node --check assets/corporate/corporate.js && node --check assets/legacy-corporate.js"
+    "build": "node scripts/build-posthog-config.mjs",
+    "lint": "node --check server.js && node --check assets/posthog.js && node --check src/posthog-config.mjs && node --check assets/corporate/corporate.js && node --check assets/legacy-corporate.js",
+    "test": "node --test tests/posthog.test.mjs"
   },
   "dependencies": {
     "express": "^4.21.2",

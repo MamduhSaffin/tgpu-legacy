@@ -29,6 +29,11 @@ jobs:
       - name: Set artifact name
         id: artifact
         run: echo "name=github-pages-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - name: Build PostHog public configuration
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ vars.POSTHOG_PROJECT_TOKEN }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+        run: npm run build
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
