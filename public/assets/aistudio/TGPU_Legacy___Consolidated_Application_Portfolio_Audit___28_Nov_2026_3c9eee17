@@ -1,0 +1,435 @@
+﻿TGPU-RELEASE-006 | 4 Dec 2026 | Bakes Tech storefront cutover VERIFIED. Repository tgpu-innovation-labs/bakes-tgpu-tech PR #3 merged at 05a2d3bb28da9561b0f7f03d4a8ab2eb2e75bba4; merge tree equals tested head 4c053de048cc9d00a74652ae23b9e0e05ba9b2e2. Cloudflare tgpu-bakes-tech deployment 2273169b-c7d6-4614-b059-f42db3c5cbc3, version 6eab0850-604c-4022-8ed6-c1eb20c80f9d; readback maps only bakes.tgpu.tech and its storefront catch-all to new Worker. HTTPS confirmed live build’s script name, Tech canonical and /raya. Chromium replay using the served candidate HTML and byte-matched assets passed at 320, 360, 390, 768 and 1024px with Arabic RTL. Both domains’ /portal, /client-demo and /admin-demo are byte-identical before/after; Malaysia root identical excluding per-request SSR bootstrap. Existing .my Worker and portal routes unmodified, candidate workers.dev ingress disabled. Existing accounts and TEST checkout were not exercised. Rollback: move only the Tech custom domain and bakes.tgpu.tech/* to tgpu-bakes retained version ea282f7b-5eb5-40f1-9a4c-e59455dec2bc; do not change portal or .my. Additional spending RM0.
+
+
+TGPU-SHOPS-002 | 4 Dec 2026 | Founder confirms SHOPS first commercialisation priority; corporate portfolio consolidation retained as second priority; Dot handles six OS release workstream. Exact PR #9 head 15b63119adceb62259c6c2323b00aa9c140cc9d6 CI 47251619914 passed all gates including API bundle; merged c6bed9399e8cb8bd8dff7030031687ddefcc8948. Main CI 47251813607 queued and Pages deployment f4c31675-8c27-47c2-83e5-dab67e87ccb5 started; prior canonical fc361644-5968-4e58-92ec-54aa3214e06f at ea3ebd8 remains active at inspection. Commercial launch gate remains open until API Worker revision, real authentication, tenant isolation, subscription/licence, test payment reconciliation and live user workflows verified. No additional spend. Portfolio: HQ tgpu.my one best verified representative per distinct product, actual screenshots, no duplicate cards, preserve existing designs; complete Tech directory, regional Gulf directory and free GCC Market Entry. Do not market SHOPS as fully operational before live checks.
+
+
+TGPU-SHOPS-002 | 4 Dec 2026 | Founder pushed ea3ebd8989f51d009f29fd5d8535077713a20b66. CI 47251430290: install/typecheck/32 tests/Vite and PWA passed; backend bundle gate failed Missing script build:api. Restored existing node scripts/build-api-worker.mjs command in package.json only, PR #9 https://github.com/MamduhSaffin/tgpugulf-shop/pull/9 head 15b63119adceb62259c6c2323b00aa9c140cc9d6. CI 47251619914 queued. Cloudflare canonical Pages deployment fc361644-5968-4e58-92ec-54aa3214e06f now successful at founder SHA ea3ebd8; repair preview b0f3d518-e025-4961-b4ed-fe06b2ac63fe queued. Backend Worker revision and live functional parity not yet verified. Preserve production, no Azure, RM0 additional spending. Next: exact-head CI and preview verification, merge if safe, verify Pages/API Worker alignment, tenant/auth/payment test-mode workflows. No production infrastructure mutation by ChatGPT.
+
+
+TGPU-RELEASE-006 | 4 Dec 2026 | Bakes Tech candidate: PR #3 head 4c053de048cc9d00a74652ae23b9e0e05ba9b2e2 pins npm dependencies and gates storefront deployment to Tech-only routes. All exact-head GitHub checks passed (47250803034, 47250802964, 47250802866); TypeScript, build, Wrangler dry-run and seven portal render checks also passed locally. Isolated Cloudflare Worker tgpu-bakes-tech deployment b08d3b11-f4a3-4604-9a20-21a2d4e5cc40, version 282c3ec7-0531-4ddb-87cc-ccba843aef24. Preview HTTPS homepage, /raya, robots and logo responded 200 with Tech canonical. Production promotion remains pending candidate browser checks; both live custom domains and the Tech catch-all remain with tgpu-bakes, with the existing portal routes on tgpu-bakes-portal. Rollback if cut over: restore the Tech-only domain and catch-all to tgpu-bakes version ea282f7b-5eb5-40f1-9a4c-e59455dec2bc. Malaysia is untouched; additional spending RM0.
+
+
+## TGPU-SHOPS-002 — Gemini pre-commit alignment, 4 Dec 2026
+Founder is upgrading SHOPS; Gemini owns current development, ChatGPT owns subsequent integration/release review. Avoid concurrent source edits; Dot's six-product assignment excludes SHOPS.
+Canonical repo MamduhSaffin/tgpugulf-shop; singular shop.tgpugulf.com canonical, plural shops.tgpugulf.com redirect intended; older plural-canonical records superseded. Existing Cloudflare Pages tgpu-shop-os (main, dist), service binding SHOPS_API to existing Worker tgpu-shop-os-api verified. Do not replace with Azure, new hosting or standalone Express production listener. Preserve Pages Functions forwarding and verify API parity, actual backend bindings, secure Supabase persistence, verified Firebase Google identity moesaffin@gmail.com and project gen-lang-client-0784653292 (README; verify actual). No new spending, live test charges, secret exposure or destructive changes.
+Latest inspected main 85de2a731ba96720ecb984d8175b841d9e694452 failed GitHub CI 47241369254, job 144733328230, at TypeScript TS2307 missing react-helmet-async in App.tsx, AutoCareOSPages.tsx, PublicPages.tsx, SalonOSPages.tsx, StorefrontPage.tsx. Install passed; tests/build skipped. Cloudflare latest deployment a2ad7bd0-b614-4a71-adaa-3eee302e66fc failed build at same SHA; exact Cloudflare build log not inspected. Last successful canonical deployment 2b706cdc-407b-4c94-ad2d-4b152da51c86 at 296f19b6f7d3121b2827118b5f411d78e0e6675d. Existing API Worker and binding present, not proof of backend functionality. Bun lock exists; standard npm lock not found. Require compatible metadata dependency or complete supported replacement, regenerate matching lock, frozen install, typecheck, tests, Vite build, Pages Functions bundle and representative edge API tests before release. Do not bypass checks or add unsupported dependency flags. Root AGENTS.md and docs/RELEASE_HANDOVER.md absent at inspected main; add scoped repository guidance/handover in upcoming Gemini commit. Inspect actual workflows for obsolete Azure triggers rather than assume they exist. Use existing canonical project, validate preview before main cutover; verify frontend/backend revisions, auth, tenant boundaries, test-mode System A/B payment separation, atomic NIAGA licences, PWA, multilingual and consent analytics. Document exact SHA, CI, deployment and rollback. Private tgpu-marketplace remains separate. No source changes or production changes during audit.
+
+
+4 Dec 2026 — Founder-approved Tech family domain assignment: MamduhSaffin/tgpu-learning-hub → learning.tgpu.tech; MamduhSaffin/tgpu-energy-os → energy.tgpu.tech; MamduhSaffin/tgpu-kitchen-os → kitchen.tgpu.tech. Preserve existing learning.tgpu.my and its independent implementation. Shield and Recover retain shield.tgpu.tech and recover.tgpu.tech. Cloudflare Workers and Pages inventory confirms no matching deployed service for the three new targets; deployment required before binding, no placeholder or unrelated wildcard route to be treated as ready. Bakes Tech retains bakes.tgpu.tech with existing isolation PR. Founder authorizes dedicated domains under Tech family; no new spending. Each target requires validated artifact, secure backend, correct custom-domain binding and live verification. Domain assignments approved; provisioning incomplete.
+
+
+4 Dec 2026 — TGPU-RELEASE-006 checkpoint: Bakes Tech PR #3 now active, head 0e0d8d118f8a78396a2ef67bdbb0e38f66248b42; added non-deploy CI validating dedicated Worker and exact Tech-only routes plus build. CI result pending; no lockfile found at inspected standard paths, reproducibility remains open. Energy OS existing main commit 4a7ff692c5926e4af20f9a0d012aabe20df2f359 passed CI run 46934561015, including lint, build and local server health/home smoke; deployment and authenticated API gates remain open. Learning Hub CI repair merged previously. No production changes.
+
+
+TGPU-RELEASE-006 — 4 Dec 2026, current closure checkpoint. Learning Hub PR #1 exact head e66e907915f201942c5715735d5115059aeb7174 passed CI run 47243196525 and was squash merged to main e731489317705492fcdfd8f1730554dc366a274e; verified PR closed/merged. CI remediation CLOSED; deployment remains a separate open milestone: reconcile learning.tgpu.my with existing Digital Ecosystem repo, verify auth/PWA/AI and deploy only to correct environment. Bakes Tech PR #3 head 142602b218c3ab22f1aec251116f641db158ca17 remains open draft, mergeable; build validation and safe Tech-only route transfer pending. Shield: public synthetic preview; private backend unavailable; reconcile existing PRs rather than merge stale Worker alignment. Recover: deployed Worker, Express API/runtime parity unverified. Kitchen: intended kitchen.tgpu.tech, generated Nitro artifact and domain unverified. Energy: Express API authorization/payment/runtime and domain unverified. Closure rule: no task marked complete until scoped acceptance evidence exists; track implementation, tests, merge, deployment and live verification separately. Prioritize Bakes validation, Learning deployment mapping, then Shield/Recover/Kitchen/Energy. No production changes or costs.
+
+
+TGPU Legacy — Consolidated Application Portfolio Audit
+28 November 2026 | Internal
+
+
+
+
+Founder infrastructure policy — 2 December 2026 (MYT)
+Cloudflare is the approved default application hosting and deployment platform across TGPU. Azure is legacy only: no new Azure resources, deployments, credentials or Azure-directed development. Disable obsolete automatic Azure deployment triggers through reviewed repository changes; retain existing cloud resources until dependencies and rollback are verified. Preserve approved existing hosting exceptions (including Framer and Firebase-hosted apps) until an explicit migration is approved. Firebase Google Sign-In is the preferred authentication architecture, with the founder account moesaffin@gmail.com; verify app-specific project isolation and server-enforced authorization. Preserve existing approved Supabase databases, Firebase projects, Cloudflare Workers, domains, Zoho email DNS, branding and user data. No paid upgrades or new charges without explicit founder approval.
+All Gemini, Kiro, ChatGPT and other engineering prompts must consult current Notion and Drive governance and verify the exact GitHub repository, branch, Worker, bindings and deployment pipeline before changes. Legacy workflow files are not authorization to deploy. Use isolated branches, actual tests, reviewed pull requests and live verification; never claim unverified deployment or fabricate Kiro evidence.
+MUTHABBIT: muthabbit.tgpu.my is already bound to tgpu-muthabbit with ASSETS and nodejs_compat. Last verified Worker deployment was 11 November MYT; GitHub commit 605cd609 on 2 December is newer. Legacy Azure workflow still existed at audit; Cloudflare-compatible build/API and release remain pending. Do not change DNS or create a duplicate Worker. Existing rollback version: 16b13294-b212-45c3-91b9-4b88424e7ea3. This policy supersedes conflicting older deployment instructions; it does not authorize destructive migrations.
+30 November 2026 | Current implementation and release handover
+Notion HQ: TGPU Family current handover
+Read this first before changing or presenting any TGPU app. Use the dated release entries below in preference to older status claims. The founder remains the decision-maker; Dot coordinates the handover. Live verification and the exact deployment take precedence over repository main for what users currently see.
+
+
+Current releases and commercial status
+
+
+Commercial decision (30 Nov 2026): The founder approved RM1,490 MYR one-time for the first three Malaysian SME GCC Market Entry Assessments. One product, one GCC country; written channel recommendation, priority gaps and three next steps, plus a 30-minute walkthrough. Target seven working days from complete intake; no introductions or execution included. Free enquiry and membership stay free. Private invoice only after the founder approves each client and scope. No public checkout, recurring billing or invoice sent. Private invoice checklist in Notion.
+
+
+GCC Connect Leaders Circle release verified live. PR #151 passed build, lint, TypeScript, database and Chromium/WebKit CI. Gulf is serving commit b20f518cceee02fde12d3c70cbc6fbc844a48122 at 100%, Worker version 747a1716-3975-4855-b808-f640b70dc1cc and deployment e87b98f1-87cb-4e78-820a-662f1f5dfa25. Signed-in members can use founder announcements, moderated initiative proposals and RSVPs. The served version and public routes were verified; no live account submission or payment was made. Auth and private storage remain configured. Tech remains the separate fictional demo with no bindings. Previous Gulf version for rollback: a089fcbd-1a63-4e96-aef4-46867482cb5d. This supersedes the pending release note below; the one-time assessment has no live checkout.
+
+
+30 Nov update: GCC Connect Leaders Circle and paid assessment. Gulf PR #151 prepares founder announcements, member proposals, moderation and RSVPs. Local build, typecheck, database and Chromium/WebKit checks passed. Required GitHub CI and production verification are pending. Founder approved pursuing a one-time assessment for one product in one GCC market, not a subscription. Fee, currency and client-facing terms are unconfirmed; checkout is not live. Free membership and the fictional Tech demo remain unchanged.
+
+
+GCC Connect — Gulf is real; Tech is fictional. Live product now links to the fictional demo, keeps free business membership and Leaders Circle, sends executive business leads through Business Enquiry, and adds founder-reviewed partner screening. PR #150 passed build, strict types, lint and Chromium/WebKit suites. The live release marker independently confirms merge commit 5260b37b4a6d5a8ac027ee0b8e4eadbb433c4245; Worker tgpu-gcc-connect-com, deployment 6f0df5c3-5e94-48f0-8985-953e410389b8, version a089fcbd-1a63-4e96-aef4-46867482cb5d at 100%. Verified homepage, screening, enquiry, membership, workspace and Leaders Circle public routes; no real submission was made during smoke testing. Existing private storage and auth bindings retained. No records were migrated. The automatic Cloudflare Git connection reported it could not find the existing private repository; the verified release is live via Wrangler. Do not redeploy an already-live commit. Previous verified Gulf rollback version: af50b260-f7f6-4720-bbdc-420fcce3ea2e.
+
+
+GCC Connect demo and next slice. Tech Worker gcc-connect-hydrogen, version 73579199-f6d6-4db2-84fb-a737ba0f447c (demo commit 3ff3b5418db4235e342c2771a38645154ab559ef), has no backend bindings. Keep it fictional and do not reconnect the old product build to Tech. connect.tgpu.my is a legacy site, not the product. Full advanced feature parity is not complete; the next Leaders Circle slice is staged only. Paid VIP is not live. Keep freemium and founder qualification; no paid tier, price or automatic entitlement is implied. Confirm the scope and payment provider before enabling it.
+
+
+NIAGA — customer and merchant release. Customers use the real app; NIAGA Admin is the merchant workspace with its own icon and light/dark control. Each merchant sees only their shop. In Admin → shop → Direct Payments, the merchant can enter their own business bank details. The verified buyer sees exact amount, payee and reference in My Orders after confirmation. Buyer pays the merchant in their bank app; merchant verifies their bank and marks the order paid. TGPU neither holds the funds nor processes the transfer. Feature enabled on both MY health endpoints; fictional Chromium 375px/WebKit 320px order handoff, 11 JS and 3 SQLite tests and build passed. No real transfer was made. Commit c89a56af3c7babd7a4705ba4fcf3b60bb4e97542; version b20ea674-1000-4a67-95ca-4add695cc5a6; deployment 000a74b0-6814-43c1-8eca-3d5823c3f0db. Native Stripe/platform checkout is not enabled; this does not disable direct bank transfer. NIAGA Tech is fictional only; no real owner or payment onboarding, version 98acca30-95cd-4beb-b6d8-e0d936339d1c, no Worker bindings.
+
+
+30 Nov MYT: Healthcare MY fictional lab-handoff demo is live. The role simulation shows a referral, the initial report and reviewer acknowledgement, a corrected report requiring new review, duplicate replay ignored, and follow-up separately recorded. Browser-memory only, no real records, upload, external clinical connection, AI, or treatment advice. Healthcare MY only, Worker version 8bdcba6c-f3de-450d-a939-56f6b3a42cab at 100%, deployment ad48b00e-97a2-4827-84be-9be4eb70e46f from 65dff9c8c1c281d9ef0231940f248b180cc64291. Readiness CI, 201 unit checks, 487 regression browser assertions, both browsers on the new workflow, MY Worker checks and dry run passed. Exact changed assets, sign-in markup, home icon and security reverified on the live domain. No Tech or Gulf deployment changes. Previous MY version f4337729-f50d-494d-bfd3-97557a6d51f9 is the rollback. Open Healthcare MY walkthrough.
+
+
+Healthcare — three separate routes. MY is the flagship Gemini Healthcare OS; personal founder Google login and owner role were verified on MY, without leaving the domain. Its active version is f4337729-f50d-494d-bfd3-97557a6d51f9. Tech retains the approved white Hospic design for demo/R&D; version 789b963d-f5ac-4d21-a3e2-7cc0fe32c7a0; real sign-in not reverified there. Gulf is independent; same-origin Google founder login and Founder Test Pricing verified after PR #24, version a6c46dec-2191-4426-9388-dd5aa7544357. Do not overwrite one design with another. Healthcare billing stays TEST; no real clinical operations, diagnosis, treatment recommendations, patient data or live clinical entitlement is approved. Hospital/lab estimates and TajPay discussion are not shipped features.
+
+
+Other products and what is not yet verified
+
+
+- SHOPS is the canonical Gulf marketplace; the plural domain redirects. Google owner access was verified in Founder Command Centre; no real order, payment, or merchant payout was verified.
+- AMANAH OS is the distinct GCC property product. App icon and mobile release live (version 9a5b186a-367a-4d27-b68d-3a9681c86969); Firebase owner settings checked, not a fresh live owner session or paid workflow.
+- MatchOS is managed business matching; its protected operations area uses Cloudflare Access email PIN. Gulf Match is the executive intake and GCC Match is a separate product/showcase surface. Do not substitute or merge these; current paid checkout/tenant workflows not reverified.
+- Circle is a public guest preview, not a real member/admin rollout. Smart Community is a separate MY legacy deployment; no V2 cutover or fresh signed-in workflow verified. The scoped reviewer setup does not imply creator/admin access.
+- TEMAN Tech and TEMAN MY are distinct. Tech Firebase owner rules checked; no general assertion that both versions use the same live auth, or that pilgrim workflows are ready.
+- IQRA MY and IQRA Tech are separately hosted. Scoped owner setup verified in configuration; live owner email/password sign-in still needs verification. Do not describe this as a completed Google migration.
+- Bakes Tech is the demo; protect the separate family storefront and its existing records at Bakes MY. Older Cloudflare mapping uses the same Worker for both, so do not claim backend isolation without checking. Await Gemini’s pushed commit before aligning the release. Optic Tech is the demo; Optic MY homepage responds but /staff returned 404; no shop owner or live sales journey verified.
+- Academy, SATU and Khalifah Kecil respond. Prior mobile/icon work does not prove real member onboarding. Shield returns “Hello world”, not the app. Recover served a Recover OS title; actual recovery workflows are unverified.
+- Energy OS: startup PR #1 merged 30 Nov 20:47 UTC (1 Dec 04:47 MYT); main 5fbba6ea8eda1481a129d0258acaafde7cfa5a19. CI passed on PR head f3840384dbcb751269257a59ef3e03b6fc0fffc9, not separately verified on the merge SHA. Live deployment unverified. Founder direction remains .my real and .tech isolated demo; production requires verified real access and data separation. https://github.com/MamduhSaffin/tgpu-energy-os/pull/1
+
+
+Portfolio audit scope and exceptions
+
+
+I reconciled the Master App & Site Register and the 28 Nov Drive audit with Cloudflare’s current account inventory: 49 Worker custom domains and 10 Pages projects. I checked 62 public hostnames across the family. These are deployment surfaces, not unique app counts. The sweep returned 57 HTTP 200s, 4 HTTP 302s and 1 HTTP 404. A 200 means an endpoint responded, not that the app’s login, data, billing or other protected features work. The two group admin hosts require Cloudflare Access. Gulf education redirects to its working /en/ route; SHOPS plural is an alias. The MCP root at mcp.tgpu.my returned 404; this does not test the actual MCP protocol route. For the other products and sites, use the inventory below and obtain app-specific evidence before calling them release-ready.
+
+
+Corporate links: TGPU Legacy HQ is the parent; TGPU Digital Ecosystem directory is for technology and app introductions; TGPU Gulf Advisory is the GCC business site. Keep Digital OS, Business OS, GulfOS and GCC Market Entry distinct. No hosting, data or billing changes were made to these sites during the portfolio sweep.
+
+
+Release rules for future chats
+
+
+1. Use the actual per-app mapping. .my is real and .tech is demo where the founder assigned that split; a Gulf product can be the real domain, and established .tech exceptions are not automatically demos. Only isolated, fictional data in demos.
+2. Use the founder’s designated personal Google account where the app supports it. Verify the identity and app-specific role on the server. Do not migrate providers, share credentials, grant cross-app admin, or remove the old identity based on an email address alone.
+3. Keep approved designs, routes and history. Verify tenant isolation, the exact repository, commit, domain/Worker, affected data, rollback and live result. A build or merge is not a deploy. No real records or transactions for testing. Merchant payments go to the merchant; TGPU subscriptions, Gulf VIP and Healthcare test billing are separate.
+4. Update this handover and its Drive copy with a dated, evidence-backed note when a verified implementation changes. Keep prior decisions as history. If this page and live evidence disagree, flag the mismatch before changing anything.
+
+
+Routing and public reachability
+- academy.tgpu.my; HTTP 200; Pages: tgpu-academy
+- admin.niaga.tgpu.my; HTTP 200; Worker: tgpu-niaga
+- admin.tgpu.my; HTTP 302; Worker: tgpu-admin
+- admin.tgpugulf.com; HTTP 302; Worker: tgpu-gulf-admin
+- amal.tgpu.my; HTTP 200; Worker: tgpu-amal
+- amanah.tgpugulf.com; HTTP 200; Worker: tgpu-amanah-os
+- autocare.tgpu.my; HTTP 200; Worker: tgpu-autocare
+- bakes.tgpu.my; HTTP 200; Worker: tgpu-bakes
+- bakes.tgpu.tech; HTTP 200; Worker: tgpu-bakes
+- circle.tgpu.my; HTTP 200; Worker: tgpu-circle-guest-preview
+- community.tgpu.my; HTTP 200; Worker: tgpu-community
+- connect.tgpu.my; HTTP 200; Worker: tgpu-gcc-connect
+- connect.tgpugulf.com; HTTP 200; Worker: tgpu-gcc-connect-com
+- consumer.tgpugulf.com; HTTP 200; Worker: tgpu-consumer
+- ecomatch.tgpu.tech; HTTP 200; Worker: ecomatch-health-ai
+- education.tgpugulf.com; HTTP 302; Worker: tgpu-gulf-education
+- founder.tgpu.my; HTTP 200; exact Cloudflare custom-domain mapping not in inventory
+- gccconnect.tgpu.tech; HTTP 200; Worker: gcc-connect-hydrogen
+- gccmarketentry.me; HTTP 200; exact Cloudflare custom-domain mapping not in inventory
+- gccmatch.tgpu.tech; HTTP 200; Worker: gccmatch-tgpu-tech
+- guardian.tgpu.my; HTTP 200; Worker: tgpu-guardian
+- healthcare.tgpu.my; HTTP 200; Worker: tgpu-healthcare-hydrogen-my
+- healthcare.tgpu.tech; HTTP 200; Worker: tgpu-healthcare-ai-hydrogen
+- healthcare.tgpugulf.com; HTTP 200; Worker: tgpu-healthcare-ai
+- ilmu.tgpu.my; HTTP 200; Pages: tgpu-ilmu
+- intel.tgpugulf.com; HTTP 200; Worker: hidden-cherry-7912
+- iqra.tgpu.my; HTTP 200; Pages: tgpu-iqra-theme-a
+- iqra.tgpu.tech; HTTP 200; Pages: tgpu-iqra-tech
+- khalifah.tgpu.my; HTTP 200; Worker: tgpu-khalifah
+- learning.tgpu.my; HTTP 200; exact Cloudflare custom-domain mapping not in inventory
+- match.tgpu.my; HTTP 200; Pages: tgpu-gcc-match-kiroween
+- match.tgpu.tech; HTTP 200; Worker: tgpugulf-match-os
+- match.tgpugulf.com; HTTP 200; Worker: tgpu-match-com
+- mcp.tgpu.my; HTTP 404; Worker: tgpu-central-mcp
+- mcp.tgpu.tech; HTTP 200; Worker: tgpu-central-mcp
+- muthabbit.tgpu.my; HTTP 200; Worker: tgpu-muthabbit
+- niaga.tgpu.my; HTTP 200; Worker: tgpu-niaga
+- niaga.tgpu.tech; HTTP 200; Worker: tgpu-niaga-tech
+- optic.tgpu.my; HTTP 200; Worker: tgpu-optic
+- optic.tgpu.tech; HTTP 200; Worker: optic-tgpu-tech
+- os.tgpu.my; HTTP 200; Worker: tgpu-digital-os
+- os.tgpu.tech; HTTP 200; Worker: tgpu-business-os
+- os.tgpugulf.com; HTTP 200; Worker: tgpu-gulf-os
+- partners.tgpu.my; HTTP 200; Worker: tgpu-partners
+- profile.tgpu.my; HTTP 200; Pages: tgpu-digital-profile
+- property.tgpugulf.com; HTTP 200; Worker: tgpu-property
+- recover.tgpu.tech; HTTP 200; Worker: recover-os-tgpu
+- regulatory.tgpugulf.com; HTTP 200; Worker: tgpu-regulatory-intelligence
+- satu.tgpu.my; HTTP 200; Pages: tgpu-satu-major-preview
+- shield.tgpu.tech; HTTP 200; Worker: tgpu-shield-tech
+- shop.tgpugulf.com; HTTP 200; Pages: tgpu-shop-os
+- shops.tgpugulf.com; HTTP 302; Pages: tgpu-shop-os
+- sports.tgpu.my; HTTP 200; Worker: tgpu-sports
+- teman.tgpu.my; HTTP 200; Worker: tgpu-teman
+- teman.tgpu.tech; HTTP 200; Pages: tgpu-teman-tech-staging
+- textile.tgpugulf.com; HTTP 200; Worker: tgpu-textile
+- tgpu.my; HTTP 200; Worker: tgpu-main
+- tgpu.tech; HTTP 200; Worker: tgpu-digital-directory
+- tgpugulf.com; HTTP 200; Worker: tgpu-gulf-zai-integration
+- trading.tgpugulf.com; HTTP 200; Worker: tgpu-trading
+- watch.tgpu.my; HTTP 200; Worker: tgpu-watch
+- wellness.tgpu.my; HTTP 200; Worker: tgpu-wellness
+
+
+28 November 2026 | Historical audit (preserved)
+Scope and evidence
+Read-only portfolio control-plane audit dated 28 November 2026. 49 historical inventory rows reconciled with 44 current Worker custom domains and 10 Pages projects. These are surfaces, not unique app counts. Ten priority repositories reviewed for README and latest main. No new runtime tests, CI executions, authenticated sessions or database changes. Deployment record does not prove live app functionality.
+
+
+Priority application audits
+Circle — circle.tgpu.my
+Repository: https://github.com/MamduhSaffin/tgpu-circle
+Main: cc0a289d7651ec92b246cbba97b2d4ee47ebceb8
+Community, marketplace, skills, learning, activities, merchant studio; public read-only guest preview, not live member onboarding. Worker version d68e061f-c7fc-483b-80ca-f020776d7a87 (25 Nov). Historic CI 45511718552 passed migration/API/browser checks. Gate: scoped circle schema, verified OAuth, member/moderator flows, billing and legal.
+
+
+MatchOS — match.tgpu.tech
+Repository: https://github.com/MamduhSaffin/tgpugulf-match-os
+Main: 9d56ed87880ecdb19df2dd1c989dda68becca16c
+Explainable B2B matching, requirements, founder moderation, AI approval-gated introduction drafts, profile uploads and one-month Showcase pilot request in latest main. Worker version d8cfe795-c2fb-4bd7-a213-0b9282c0391f (27 Nov). Gate: exact deployed SHA, Hyperdrive/scoped schema, founder access, catalogue payment/approval and receipts; no guaranteed sales.
+
+
+GCC Connect membership — gccconnect.tgpu.tech
+Repository: https://github.com/tgpu-innovation-labs/hydrogen-gcc-connect
+Main: e13dc7d88c1dbc2847ca5c424d0dc557b3eacf2d
+Free member, optional verified business and invitation-only Leaders Circle; consent-based directory, Supabase Gulf and private R2. Worker version 869ecfc8-a4e8-4a43-8d45-9ee9419ad357 (22 Nov). Gate: latest SHA, 320px RTL, consent, optional website/PDF for free tier, Google/email auth, private data and tier tests.
+
+
+GCC Connect partner hub — connect.tgpugulf.com; connect.tgpu.my
+Repository: https://github.com/MamduhSaffin/tgpu-gcc-connect
+Main: 6721617fd94df96ac67669a64e9e9a6711fc39b9
+Private advisory CRM and invited execution partners; public enquiry/application only, no public partner self-registration. Gulf Worker version 2c7bb33e-695d-4b8e-9aa9-d23f9ba8230a (27 Nov). Gate: partner isolation, opportunity allocation and live auth.
+
+
+GCC Match — gccmatch.tgpu.tech
+Repository: https://github.com/MamduhSaffin/gccmatch-tgpu-tech
+Main: 42a18a703a0d600720a3428eb9044fd6d7b6156d
+Approved product showcase, buyer enquiries, supplier virtual showroom applications. Worker version 8e29012f-3385-48e7-95ef-f862ed57f242 (22 Nov). Gate: Google admin login, approval, payments and source deployment parity.
+
+
+Smart Community — community.tgpu.my
+Repository: https://github.com/tgpu-digital-ecosystem/tgpu-community
+Main: 6f2abaf72c63788eeb3ae308c837a0d52d784d63
+Malaysian/community PropTech, separate live workspace and synthetic 15-module demo, Supabase Digital. Worker version 226eda2d-d13c-42b5-8447-dc9611dc417b (13 Nov). Gate: tenant roles, Google auth, booking, webhook payment and pilot; independent of AMANAH.
+
+
+NIAGA — niaga.tgpu.my; niaga.tgpu.tech
+Repository: https://github.com/tgpu-digital-ecosystem/tgpu-niaga
+Main: 0b436105e4282254c5f77a42d743267449d47266
+Brand update in source. README minimal; full commerce feature set not established. Shared Worker version 97eecef7-6855-45f6-923f-81b81e3fbf08 (20 Nov). Separate Labs repo needs mapping; owner signup and persistence tests.
+
+
+Optic Labs — optic.tgpu.tech
+Repository: https://github.com/MamduhSaffin/optic-tgpu-tech
+Main: e7e25a8c7889a90e6d75ac7e254117dd4fc083d9
+Dedicated Worker and Digital Supabase integration indicated by commit; link-in-bio positioning from prior founder discussions. Worker version 7f9b2dee-8011-46b9-aa1d-946102dd48a1 (22 Nov). Gate: merchant profile, publishing, OAuth and custom-domain workflow.
+
+
+Bakes — bakes.tgpu.my; bakes.tgpu.tech
+Repository: https://github.com/tgpu-digital-ecosystem/tgpu-bakes
+Main: 14d7f182ece060a0c062a88a1f779f285cf2f0a9
+Bakery storefront demonstration, not actual operating bakery until activated. Raya preorder demo in main. Worker version ea282f7b-5eb5-40f1-9a4c-e59455dec2bc (14 Nov). Portal route overrides; verify owner/customer auth, custom orders and payments; preserve family/client separation.
+
+
+Healthcare Hydrogen / Hospic — healthcare.tgpu.tech; healthcare.tgpu.my
+Repository: https://github.com/tgpu-innovation-labs/tgpu-healthcare-ai-hydrogen
+Main: aa2fffa215660b6d77cb01e6422ff2064a276b16
+Fictional-data-only healthcare operations demonstration, Continuity OS 2.0 in latest main. Tech Worker version e239c47b-740a-4f47-ad7f-42e6d2b06bb3 (20 Nov); MY distinct Worker. No real patient intake or clinical AI. Preserve original Gulf Healthcare separately; verify regulatory founder access and data isolation.
+
+
+Previously compiled applications
+ShopOS: canonical shops.tgpugulf.com; Pages tgpu-shop-os, deployed d9b1f2f; backend and Firebase alignment pending. AMANAH OS: independent GCC governance; Worker tgpu-amanah-os; live persistence and auth unverified. TEMAN: new Pages staging at teman.tgpu.tech, legacy Worker at teman.tgpu.my; deployed staging SHA 7b460fa differs from main 47c658a; safety and pilot acceptance pending.
+https://docs.google.com/document/d/1RH6rpo82IQqgUGin2BorMa20H_1Hb3vd8YTs15PUckc/edit
+https://docs.google.com/document/d/1cpgLBJiPBWCIU0UMjE-zF0WLSzn65vtVNb73AkE4wII/edit
+https://docs.google.com/document/d/1n4ys1QPzZVDnnp-0lnWHHqGx2cKIDGHPY6-HGimDVWI/edit
+
+
+Full registered inventory and current mapping
+Legacy HQ [Legacy] — tgpu.my: Worker tgpu-main. Historical repo: MamduhSaffin/tgpu-legacy. Worker custom domain; source/Worker naming differs
+
+
+Digital public directory [Digital] — tgpu.tech: Worker tgpu-digital-directory. Historical repo: MamduhSaffin/tgpu-ecosystem. Two Cloudflare bindings; verify precedence
+
+
+Business OS [Digital + Labs] — os.tgpu.tech: Worker tgpu-business-os. Historical repo: tgpu-digital-ecosystem/tgpu-business-os. No explicit os hostname DNS/custom domain; verify
+
+
+Digital OS [Digital] — os.tgpu.my: Worker tgpu-digital-os. Historical repo: —. New requested OS; reuse Digital Admin
+
+
+Digital Admin [Digital] — admin.tgpu.my: Worker tgpu-admin. Historical repo: tgpu-digital-ecosystem/tgpu-admin. Existing Access-protected admin; preserve
+
+
+Gulf HQ [Gulf] — tgpugulf.com: Worker tgpu-gulf-zai-integration. Historical repo: MamduhSaffin/TGPU-Gulf-Advisory (archived). Current live source needs confirmation
+
+
+GulfOS [Gulf] — os.tgpugulf.com: Worker tgpu-gulf-os. Historical repo: —. New requested OS; reuse Gulf Admin gateway
+
+
+Gulf Admin [Gulf] — admin.tgpugulf.com: Worker tgpu-gulf-admin. Historical repo: MamduhSaffin/tgpu-gulf-admin. Protected gateway, not integrated CRM
+
+
+Free GCC Market Entry [Legacy free hub / Gulf content] — gccmarketentry.me: not in exact Worker/Pages snapshot; verify routes/DNS. Historical repo: MamduhSaffin/gcc-market-preserve. Preserve free access; check origin precedence
+
+
+GCC Connect [Gulf] — connect.tgpugulf.com: Worker tgpu-gcc-connect-com. Historical repo: MamduhSaffin/tgpu-gcc-connect. Protected commercial app; keep separate
+
+
+GCC Connect MY [Gulf] — connect.tgpu.my: Worker tgpu-gcc-connect. Historical repo: MamduhSaffin/tgpu-gcc-connect. Cross-domain product; do not rename
+
+
+GCC Connect Labs [Gulf product / Labs engineering] — gccconnect.tgpu.tech: Worker gcc-connect-hydrogen. Historical repo: tgpu-innovation-labs/hydrogen-gcc-connect. Separate implementation; compare before integration
+
+
+MatchOS / GCC Match [Gulf] — match.tgpu.my: Pages tgpu-gcc-match-kiroween (success; 3e3b57fea81ab3d3641899640dd86fb5a5944fb7). Historical repo: MamduhSaffin/tgpu-match. Rebrand intent; route/source verify
+
+
+Gulf Match [Gulf] — match.tgpugulf.com: Worker tgpu-match-com. Historical repo: MamduhSaffin/tgpu-match. Preserve product data
+
+
+GCC Match Labs [Gulf product / Labs engineering] — gccmatch.tgpu.tech: Worker gccmatch-tgpu-tech. Historical repo: MamduhSaffin/gccmatch-tgpu-tech. Separate implementation
+
+
+Gulf Education [Gulf] — education.tgpugulf.com: Worker tgpu-gulf-education. Historical repo: MamduhSaffin/tgpu-gulf-education. Student data separate permissions
+
+
+Gulf Intelligence [Gulf] — intel.tgpugulf.com: Worker hidden-cherry-7912. Historical repo: MamduhSaffin/tgpu-intel. Worker mismatch; investigate
+
+
+Gulf Regulatory [Gulf] — regulatory.tgpugulf.com: Worker tgpu-regulatory-intelligence. Historical repo: MamduhSaffin/tgpu-regulatory-intelligence. Keep jurisdiction disclaimers
+
+
+Gulf Property [Gulf] — property.tgpugulf.com: Worker tgpu-property. Historical repo: MamduhSaffin/tgpu-property. Existing app
+
+
+Gulf Trading [Gulf] — trading.tgpugulf.com: Worker tgpu-trading. Historical repo: MamduhSaffin/tgpu-trading. Existing app
+
+
+Gulf Consumer [Gulf] — consumer.tgpugulf.com: Worker tgpu-consumer. Historical repo: MamduhSaffin/tgpu-consumer. Existing app
+
+
+Gulf Textile [Gulf] — textile.tgpugulf.com: Worker tgpu-textile. Historical repo: MamduhSaffin/tgpu-textile. Existing app
+
+
+TGPU ShopOS (Gulf Shops) [Gulf] — shops.tgpugulf.com: Pages tgpu-shop-os (success; d9b1f2f068e651a3fae49a1497f7d8c4175d0026). Historical repo: MamduhSaffin/tgpugulf-shop. Frontend deployed; backend verification pending. TGPU ShopOS — Master Product & Technical Record
+
+
+Healthcare original [Gulf / Digital engineering] — healthcare.tgpugulf.com: Worker tgpu-healthcare-ai. Historical repo: MamduhSaffin/tgpu-healthcare-ai. Separate original; never merge
+
+
+Healthcare Hydrogen [Labs / healthcare] — healthcare.tgpu.tech: Worker tgpu-healthcare-ai-hydrogen. Historical repo: tgpu-innovation-labs/tgpu-healthcare-ai-hydrogen. Separate app; preserve isolation
+
+
+TGPU Partners [Digital / cross-family] — partners.tgpu.my: Worker tgpu-partners. Historical repo: MamduhSaffin/tgpu-partners. Cross-family business owner review
+
+
+NIAGA [Digital / Labs] — niaga.tgpu.my: Worker tgpu-niaga; niaga.tgpu.tech: Worker tgpu-niaga. Historical repo: tgpu-digital-ecosystem/tgpu-niaga; tgpu-innovation-labs/niaga-tgpu-tech. Separate repositories; inspect release ownership
+
+
+OPTIC [Digital / Labs] — optic.tgpu.my: Worker tgpu-optic. Historical repo: MamduhSaffin/tgpu-optic. Preserve original app
+
+
+OPTIC Labs [Labs] — optic.tgpu.tech: Worker optic-tgpu-tech. Historical repo: MamduhSaffin/optic-tgpu-tech. Separate codebase
+
+
+BAKES [Digital] — bakes.tgpu.my: Worker tgpu-bakes; bakes.tgpu.tech: Worker tgpu-bakes. Historical repo: tgpu-digital-ecosystem/tgpu-bakes. Preserve family/client demo separation
+
+
+TEMAN Haramain [Digital] — teman.tgpu.my: Worker tgpu-teman. Historical repo: tgpu-digital-ecosystem/TEMAN-Haramain-by-TGPU. Separate tech staging exists
+
+
+TEMAN Labs staging [Labs] — teman.tgpu.tech: Pages tgpu-teman-tech-staging (success; 7b460fa0c9650b3dfed79efab0dbd77cf624b108). Historical repo: tgpu-digital-ecosystem/teman-haramain-gemini-staging. Staging/production semantics verify
+
+
+IQRA [Digital] — iqra.tgpu.my: Pages tgpu-iqra-theme-a (success; 1cb4dd185b16e9677eddfd7fec37ac9c67fa6055). Historical repo: tgpu-digital-ecosystem/tgpu-iqra. Confirm active origin
+
+
+IQRA Labs [Labs] — iqra.tgpu.tech: Pages tgpu-iqra-tech (success; ad0c35d60195dc8a2d6f22367808a1b45869fc86). Historical repo: tgpu-innovation-labs/iqra-tgpu-tech. Separate implementation
+
+
+ILMU [Digital] — ilmu.tgpu.my: Pages tgpu-ilmu (success; 3d5e89b28cab001513bddb889f5e69fc854fb932). Historical repo: tgpu-digital-ecosystem/tgpu-ilmu. Existing Pages
+
+
+Academy [Digital] — academy.tgpu.my: Pages tgpu-academy (success; 8a7d18c2989a943c2bcc7415b34f685f8bc63c00). Historical repo: tgpu-digital-ecosystem/tgpu-academy. Existing Pages
+
+
+Learning Hub [Digital] — learning.tgpu.my: not in exact Worker/Pages snapshot; verify routes/DNS. Historical repo: tgpu-digital-ecosystem/tgpu-learning-hub. Existing Pages
+
+
+SATU [Digital] — satu.tgpu.my: Pages tgpu-satu-major-preview (idle; b39445efdea17e50c8328c392facf6f443c69906). Historical repo: tgpu-digital-ecosystem/SATU. Existing Pages
+
+
+AMAL [Digital] — amal.tgpu.my: Worker tgpu-amal. Historical repo: tgpu-digital-ecosystem/tgpu-amal. Existing Worker
+
+
+Khalifah Kecil [Digital] — khalifah.tgpu.my: Worker tgpu-khalifah. Historical repo: tgpu-digital-ecosystem/khalifah-kecil. Existing Worker
+
+
+Muthabbit [Digital] — muthabbit.tgpu.my: Worker tgpu-muthabbit. Historical repo: MamduhSaffin/tabayyun-tool; muthabbit-student-prototype. Source mapping needs review
+
+
+Watch [Digital] — watch.tgpu.my: Worker tgpu-watch. Historical repo: tgpu-digital-ecosystem/tgpu-watch. Existing Worker
+
+
+Wellness [Digital] — wellness.tgpu.my: Worker tgpu-wellness. Historical repo: tgpu-digital-ecosystem/tgpu-wellness. Existing Worker
+
+
+Sports [Digital] — sports.tgpu.my: Worker tgpu-sports. Historical repo: tgpu-digital-ecosystem/tgpu-sports. Existing Worker
+
+
+Community [Digital] — community.tgpu.my: Worker tgpu-community. Historical repo: tgpu-digital-ecosystem/tgpu-community. Existing Worker
+
+
+Guardian [Digital] — guardian.tgpu.my: Worker tgpu-guardian. Historical repo: tgpu-digital-ecosystem/tgpu-guardian. Existing Worker
+
+
+AutoCare [Digital] — autocare.tgpu.my: Worker tgpu-autocare. Historical repo: Not confirmed in connected 54-repo inventory. Repo/hosting source review
+
+
+Founder [Digital] — founder.tgpu.my: not in exact Worker/Pages snapshot; verify routes/DNS. Historical repo: tgpu-digital-ecosystem/tgpu-founder. Existing Pages
+
+
+Digital profile [Digital] — profile.tgpu.my: Pages tgpu-digital-profile (success; 6d32b9a00e3dc4f4867a2e9ce5160f83370208a8). Historical repo: MamduhSaffin/tgpu-legacy (historical mapping). Source/branding review
+
+
+Additional observed hostnames
+match.tgpu.tech — Worker tgpugulf-match-os; exact source mapping requires verification unless documented above.
+healthcare.tgpu.my — Worker tgpu-healthcare-hydrogen-my; exact source mapping requires verification unless documented above.
+circle.tgpu.my — Worker tgpu-circle-guest-preview; exact source mapping requires verification unless documented above.
+amanah.tgpugulf.com — Worker tgpu-amanah-os; exact source mapping requires verification unless documented above.
+ecomatch.tgpu.tech — Worker ecomatch-health-ai; exact source mapping requires verification unless documented above.
+shop.tgpugulf.com — Pages tgpu-shop-os; MamduhSaffin/tgpugulf-shop; success; d9b1f2f068e651a3fae49a1497f7d8c4175d0026.
+
+
+Release priorities
+P0: exact source-to-deployment SHA, public smoke and auth; tenant isolation, no real data in demo; TEMAN safety and healthcare privacy. P1: Circle production readiness, MatchOS commercial workflow and GCC Connect membership/partner gates; ShopOS backend; AMANAH persistence. P2: remaining app-by-app source and functional QA, commercial positioning, verified pilot evidence. No infrastructure mutations authorized by this audit. Preserve approved family ownership, separate implementations, Zoho mail, and zero additional cost.
+
+
+Source references
+https://app.notion.com/p/422f7c2e3c0e817eafbbc890894e6743
+https://app.notion.com/p/3fcf7c2e3c0e8162999dff6af79dc20c
+https://dash.cloudflare.com/561efe57fa5684d069f598083013eee2/workers-and-pages
+Priority GitHub links above; current control-plane readback.
+
+
+30 November 2026 | Outreach strategy 2.0 — founder instruction
+One prospect, one business problem, one relevant product, one concrete offer, one next step. Verify exact live/demo/admin mapping and current release evidence before outreach; admin workspaces are internal. Segment customers, channel partners, technical partners and investors. Do not promise unverified integrations, free development, exclusivity or guaranteed outcomes. Prioritise the approved RM1,490 assessment for the first three qualifying Malaysian SMEs: one product and one GCC country, written channel recommendation, priority gaps, three next steps, 30-minute walkthrough, seven working days from complete intake; private invoice after founder approval, no introductions or execution, free membership remains free. Healthcare MY flagship, Tech demo/R&D, Gulf independent; test billing and non-clinical restrictions. NIAGA MY real, Tech fictional; GCC Connect Gulf real, Tech fictional; SHOPS singular canonical; Shield not ready to promote. Meshal: validate owner-management demand before proposing an opt-in referral or synthetic AMANAH walkthrough; no existing integration or promised listing supply. Proposed follow-ups at 3–5 and 7–10 business days, then pause. Track qualified need, decision-maker, product, evidence, next step and conversion. Coordinate implementation through Dot using the dated shared Notion handover: https://app.notion.com/p/428f7c2e3c0e8172a3d1eef25e95bbdb . Direct Dot messaging not available in this chat; no code, deployment, or external messages changed.
+
+
+30 November 2026, 22:41 MYT — Salon OS MY and Tech
+The new Salon OS subdomains use independent Workers. salon.tgpu.tech serves the fictional marketplace, guest/customer and salon workspace flows without Firebase, real accounts, bookings, payments or external contact destinations. salon.tgpu.my is the production address but serves a launch notice only. It cannot register a salon, book or accept a payment until the Firebase owner verifies the Malaysia hostname and Google sign-in, and live access isolation is checked with separate accounts. No other app or domain was changed. Source: https://github.com/MamduhSaffin/tgpu-salon-os/pull/1 (08adfdd). Demo Worker 3860fa6d, Malaysia launch gate bdff663e.
+
+
+30 November 2026, 23:05 MYT — Salon OS Malaysia Firebase
+Dedicated tgpu-salon-os-malaysia is on Firebase Spark ($0/month) with no linked billing, Google sign-in enabled, salon.tgpu.my authorized, and the owner-approved public support email configured. Default Standard Firestore created in Singapore (asia-southeast1) with customer access locked and no scheduled backups or data import. MY-only build points to the dedicated project and excludes demo fixtures. PR #1 commit 160134a adds staff-public/private separation, tighter founder and subscription checks, and private customer-specific routines. Local build, type check, 48 tests and Firestore emulator isolation checks passed. Actual customer registration, booking, checkout and public product inventory are not open; candidate rules not deployed, real browser Google sign-in and end-to-end flows not verified. Tech fictional demo unchanged. PR: https://github.com/MamduhSaffin/tgpu-salon-os/pull/1
+
+
+1 Dec 2026 MYT: Optic Tech fictional demo deployed and verified at optic.tgpu.tech. Live workspace, Discover (including Arabic filtering), sample cards/vCards, pricing and integrations verified. No real sign-in or checkout. MY Worker unchanged. Source 295de83dbba632b188c336bb3fac31d48349012a (draft PR #2); active version e5cc58eb-2650-4d1d-bbf1-5f0efff0aead; deployment 282ce8a2-83cd-491c-8d50-68e2ea1920dc; prior version 735bbeb2-233f-48b2-9d34-01824c86f489 retained for rollback.
+
+
+PostHog analytics release and portfolio audit
+Legacy HQ analytics passed CI and deployed from PR #19 (merge commit 267e0e3). The live bundle matched the merge and PostHog US project 763571 received one labeled native pageview after Arabic browser consent. English desktop and Malay and Arabic mobile browser checks covered consent, withdrawal and payload redaction. Ordinary opted-in traffic has not appeared in the checked window.
+The HQ worker is tgpu-main. Active version 6e918666-4c3b-4a17-b224-b047d3a05688. Rollback version 0555bf11-269e-4634-b917-478cfe93ef9b. The four PostHog reporting dashboards exclude verification traffic.
+The TGPU Analytics Integration Register and Verification records the 18 requested URLs, source and deployment evidence, consent and privacy requirements, test status, and remaining release work.
+ShopOS production analytics passed GitHub CI and Pages preview on PR #8, then deployed from merge 296f19b. The rebuilt Pages deployment 2b706cdc-407b-4c94-ad2d-4b152da51c86 supplied both PostHog build settings with existing variables preserved. The live browser sent one labeled native pageview to project 763571 after consent. Desktop and mobile checks confirmed the public-route boundary and withdrawal. The existing service worker and standalone manifest passed. Previous Pages deployment 31ceb562-42a2-4a9f-a17e-ce656c8b36a4 is the rollback target.
+Gulf Advisory analytics passed source CI and local browser privacy checks, then merged as ca30369 in PR #49. Cloudflare denied repository lookup on the production build and while saving its existing Git connection. The previous Worker version 0870ca0a-8973-4622-be1d-a0fcc7316195 remains active. The Cloudflare GitHub integration needs access to MamduhSaffin/gulf-preservation-stage before deploying the merged release.
+
+
+
+
+NIAGA Tech scanner release, 3 December 2026
+Live on https://niaga.tgpu.tech/#pos only. The public fictional demo uses the existing on-device camera decoder. Open it online once and wait for “Ready to scan offline”; then reopen and scan without internet. Tested an offline reload and decoding with a test camera feed; also checked camera shutdown, permission denial, mobile widths, language switching, and no server writes. Live browser showed the offline-ready status and the sample barcode. Physical iPhone sign-off remains unverified. NIAGA MY, merchant accounts, data, and payments were unchanged.
+Git: https://github.com/tgpu-innovation-labs/niaga-tgpu-tech/commit/0953deaf1c0d2496edd08c0f970bf29b7e89a35f (demo release branch, not merged to main). Cloudflare deployment 7f03f90a-4bc7-49a2-bff3-02bf88bde267, version 8cd80baa-8da4-4ccc-997c-2a082bdf703b. Previous Worker version 98acca30-95cd-4beb-b6d8-e0d936339d1c is the rollback baseline. If rolling back, also ship a replacement service worker to retire the offline cache on devices that already installed it.
