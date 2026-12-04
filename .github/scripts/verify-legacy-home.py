@@ -36,7 +36,8 @@ destinations = {
     "https://tgpugulf.com/",
     "https://os.tgpu.my/",
     "https://tgpu.tech/",
-    "https://tgpu.tech/business-os/",
+    "https://os.tgpu.tech/",
+    "https://shop.tgpugulf.com/",
     "https://os.tgpugulf.com/",
     "https://gccmarketentry.me/",
     "https://www.linkedin.com/in/muhammad-mamduh/",
@@ -72,14 +73,14 @@ for home, language, suffix, privacy in (
     assert metadata["og:image"] == site + og_image, home
     links = page.attributes("link")
     canonical, = [attrs["href"] for attrs in links if attrs.get("rel") == "canonical"]
-    assert canonical == (site if language == "en" else site + home), home
+    assert canonical == (site if language == "en" else site + language), home
     assert {attrs["hreflang"] for attrs in links if attrs.get("rel") == "alternate"} == {"ms-MY", "en", "ar", "x-default"}, home
     assert any("icon" in attrs.get("rel", "").split() and attrs["href"] == favicon for attrs in links), home
 
     imgs = [attrs["src"] for attrs in page.attributes("img") if "src" in attrs]
     assert portrait in imgs, (home, portrait)
     for src in imgs:
-        assert Path(src).is_file(), (home, src)
+        assert Path(src.lstrip("/")).is_file(), (home, src)
 
     anchors = {attrs["href"] for attrs in page.attributes("a") if "href" in attrs}
     assert destinations <= anchors, (home, destinations - anchors)
@@ -90,12 +91,19 @@ for home, language, suffix, privacy in (
         if url.scheme:
             assert url.scheme in ("https", "mailto"), (home, href)
             continue
-        target = Path(url.path) if url.path else file
+        target = Path(url.path.lstrip("/")) if url.path.lstrip("/") else Path("index.html") if url.path else file
         if target.is_dir():
             target /= "index.html"
         assert target.is_file(), (home, href)
         if url.fragment:
             assert url.fragment in Page(target).ids(), (home, href)
+    cards = [attrs for attrs in page.attributes("article") if "product-card" in attrs.get("class", "").split()]
+    assert cards[0]["data-url"] == "https://shop.tgpugulf.com/", home
+    assert len({card["data-domain"] for card in cards}) == len(cards), home
+    assert all(not urlsplit(c["data-url"]).hostname.startswith("admin.") for c in cards), home
+    assert any(c["data-url"] == "https://healthcare.tgpu.my/demo/clinic-operations.html?view=lab-handoff" for c in cards), home
+    sources = [a.get("src") for a in page.attributes("script") if a.get("src")]
+    assert sources.index("/assets/corporate/theme-init.js") < sources.index("assets/corporate/corporate.js"), home
     for attrs in page.attributes("a"):
         if attrs.get("target") == "_blank":
             assert "noopener" in attrs.get("rel", "").split(), (home, attrs)

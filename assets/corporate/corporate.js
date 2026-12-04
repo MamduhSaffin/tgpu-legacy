@@ -1,26 +1,13 @@
 document.documentElement.classList.add('js-ready');
 
 (() => {
-  // 0. Global Theme Initialization & Switcher
-  const savedTheme = localStorage.getItem('tgpu_theme') || 'system';
-  const systemDarkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-  function applyTheme(mode) {
-    let activeMode = mode;
-    if (mode === 'system') {
-      activeMode = systemDarkQuery.matches ? 'dark' : 'light';
-    }
-    document.documentElement.setAttribute('data-theme', activeMode);
-    document.documentElement.setAttribute('data-theme-pref', mode);
-  }
-
-  applyTheme(savedTheme);
-
-  systemDarkQuery.addEventListener('change', () => {
-    if ((localStorage.getItem('tgpu_theme') || 'system') === 'system') {
-      applyTheme('system');
-    }
-  });
+  const language = document.documentElement.lang;
+  const labels = ({
+    en: { theme: 'Choose appearance', light: 'Light Mode', dark: 'Dark Mode', system: 'System Default', search: 'Search the site', empty: 'No matching resources found', none: 'No matching products.' },
+    ms: { theme: 'Pilih paparan', light: 'Mod Cerah', dark: 'Mod Gelap', system: 'Ikut Sistem', search: 'Cari dalam laman', empty: 'Tiada sumber yang sepadan', none: 'Tiada produk yang sepadan.' },
+    ar: { theme: 'اختيار المظهر', light: 'الوضع الفاتح', dark: 'الوضع الداكن', system: 'إعداد الجهاز', search: 'البحث في الموقع', empty: 'لم يتم العثور على نتائج مطابقة', none: 'لا توجد منتجات مطابقة.' },
+  })[language] || { theme: "Choose appearance", light: "Light Mode", dark: "Dark Mode", system: "System Default", search: "Search the site", empty: "No matching resources found", none: "No matching products." };
+  const theme = window.TGPULegacyTheme;
 
   // 1. Legacy bookmark redirect compatibility
   const classSectionBookmarks = new Set(['#register', '#pricing', '#faq', '#international', '#ssm']);
@@ -133,21 +120,31 @@ document.documentElement.classList.add('js-ready');
   const productCards = document.querySelectorAll('.product-card');
   const countEl = document.getElementById('portfolio-count');
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.dataset.filter;
-      filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-      let visible = 0;
-      productCards.forEach((card) => {
-        const match = cat === 'all' || card.dataset.category === cat;
-        card.hidden = !match;
-        if (match) visible += 1;
-      });
-      if (countEl) {
-        countEl.textContent = String(visible);
-      }
+  const portfolioSearch = document.getElementById('portfolio-search');
+  const noProducts = document.getElementById('portfolio-empty');
+  const normalize = value => (value || '').normalize('NFKC').toLocaleLowerCase().trim();
+  let category = 'all';
+
+  function applyPortfolioFilter() {
+    const query = normalize(portfolioSearch?.value);
+    let visible = 0;
+    productCards.forEach((card) => {
+      const haystack = normalize([card.dataset.title, card.dataset.domain, card.dataset.meta, card.textContent].join(' '));
+      const match = (category === 'all' || card.dataset.category === category) && (!query || haystack.includes(query));
+      card.hidden = !match;
+      if (match) visible += 1;
     });
-  });
+    if (countEl) countEl.textContent = String(visible);
+    if (noProducts) { noProducts.hidden = visible !== 0; noProducts.textContent = labels.none; }
+  }
+
+  filterBtns.forEach((btn) => btn.addEventListener('click', () => {
+    category = btn.dataset.filter;
+    filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+    applyPortfolioFilter();
+  }));
+  portfolioSearch?.addEventListener('input', applyPortfolioFilter);
+  applyPortfolioFilter();
 
   // 7. Interactive Product Detail Modal
   const modal = document.getElementById('product-modal');
@@ -251,6 +248,20 @@ document.documentElement.classList.add('js-ready');
     });
   }
 
+  const contactText = ({
+    ms: ['Perkongsian TGPU Legacy', 'Bekerjasama dengan kami', 'Tutup',
+      'Buka draf e-mel kepada pihak kami untuk pertanyaan kerjasama atau kemasukan pasaran Malaysia–GCC.',
+      'Nama penuh', 'E-mel kerja', 'Jenis pertanyaan', 'Mesej atau konteks',
+      'Buka draf e-mel', 'WhatsApp'],
+    ar: ['الشراكة مع TGPU Legacy', 'تعاون معنا', 'إغلاق',
+      'افتح مسودة بريد للتواصل معنا حول التعاون أو دخول أسواق ماليزيا والخليج.',
+      'الاسم الكامل', 'البريد الإلكتروني للعمل', 'نوع الاستفسار', 'الرسالة أو السياق',
+      'فتح مسودة بريد', 'واتساب'],
+  })[language] || ['TGPU Legacy Partnership', 'Partner With Us', 'Close',
+    'Open an email draft to contact us about Malaysia–GCC advisory, technology or partnership.',
+    'Full name', 'Work email', 'Inquiry type', 'Message or context', 'Open email draft', 'WhatsApp'];
+  let contactTrigger;
+
   // 9. Reusable Global Contact Modal Component with Name, Email & Inquiry Type
   let contactModal = document.getElementById('global-contact-modal');
   if (!contactModal) {
@@ -263,25 +274,25 @@ document.documentElement.classList.add('js-ready');
         <div class="modal-content" style="padding:32px">
           <div class="modal-head" style="margin-bottom:16px">
             <div>
-              <p class="section-kicker" style="margin-bottom:4px">TGPU Legacy Partnership</p>
-              <h3 id="global-modal-title" style="font-size:1.45rem">Partner With Us</h3>
+              <p class="section-kicker" style="margin-bottom:4px">${contactText[0]}</p>
+              <h3 id="global-modal-title" style="font-size:1.45rem">${contactText[1]}</h3>
             </div>
-            <button type="button" id="global-modal-close" class="modal-close" aria-label="Close">
+            <button type="button" id="global-modal-close" class="modal-close" aria-label="${contactText[2]}">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
-          <p style="color:var(--ink-secondary);font-size:0.92rem;margin-bottom:20px">Submit your enquiry to connect with executive leadership for Malaysia–GCC advisory, technical collaboration, or strategic partnership.</p>
+          <p style="color:var(--ink-secondary);font-size:0.92rem;margin-bottom:20px">${contactText[3]}</p>
           <form id="global-contact-form" style="display:grid;gap:16px">
             <div class="field">
-              <label for="global-name" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">Full Name</label>
-              <input id="global-name" type="text" required placeholder="Your full name" style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas)">
+              <label for="global-name" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">${contactText[4]}</label>
+              <input id="global-name" type="text" required placeholder="${contactText[4]}" style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas);min-width:0">
             </div>
             <div class="field">
-              <label for="global-email" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">Work Email</label>
-              <input id="global-email" type="email" required placeholder="you@organization.com" style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas)">
+              <label for="global-email" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">${contactText[5]}</label>
+              <input id="global-email" type="email" required placeholder="you@organization.com" style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas);min-width:0">
             </div>
             <div class="field">
-              <label for="global-inquiry-type" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">Inquiry Type</label>
+              <label for="global-inquiry-type" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">${contactText[6]}</label>
               <select id="global-inquiry-type" style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas)">
                 <option value="Malaysia ↔ GCC Market Entry & Advisory">Malaysia ↔ GCC Market Entry & Advisory</option>
                 <option value="Digital Product & Technology Partnership">Digital Product & Technology Partnership</option>
@@ -291,12 +302,12 @@ document.documentElement.classList.add('js-ready');
               </select>
             </div>
             <div class="field">
-              <label for="global-msg" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">Message or Context</label>
-              <textarea id="global-msg" rows="3" required placeholder="Briefly describe your objective or timeline..." style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas)"></textarea>
+              <label for="global-msg" style="font-size:0.88rem;font-weight:600;display:block;margin-bottom:6px">${contactText[7]}</label>
+              <textarea id="global-msg" rows="3" required placeholder="${contactText[7]}" style="width:100%;padding:10px 14px;border:1px solid var(--border-hairline);border-radius:8px;background:var(--bg-canvas)"></textarea>
             </div>
-            <div style="display:flex;gap:12px;margin-top:8px">
-              <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">Send via Email ↗</button>
-              <a id="global-whatsapp-btn" class="btn btn-outline" href="https://wa.me/60126413812" target="_blank" rel="noopener noreferrer" style="flex:1;justify-content:center">WhatsApp Direct ↗</a>
+            <div class="contact-modal-actions">
+              <button type="submit" class="btn btn-primary" style="flex:1;justify-content:center">${contactText[8]} ↗</button>
+              <a id="global-whatsapp-btn" class="btn btn-outline" href="https://wa.me/60126413812" target="_blank" rel="noopener noreferrer" style="flex:1;justify-content:center">${contactText[9]} ↗</a>
             </div>
           </form>
         </div>
@@ -310,6 +321,7 @@ document.documentElement.classList.add('js-ready');
 
   function openGlobalContact() {
     if (!contactModal) return;
+    contactTrigger = document.activeElement;
     contactModal.hidden = false;
     document.body.style.overflow = 'hidden';
     if (globalCloseBtn) globalCloseBtn.focus();
@@ -319,6 +331,7 @@ document.documentElement.classList.add('js-ready');
     if (!contactModal || contactModal.hidden) return;
     contactModal.hidden = true;
     document.body.style.overflow = '';
+    contactTrigger?.focus();
   }
 
   document.querySelectorAll('.open-contact-modal, [data-open-contact], .header-cta').forEach((el) => {
@@ -358,14 +371,14 @@ document.documentElement.classList.add('js-ready');
       <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="global-search-title" style="max-width:640px">
         <div class="modal-content" style="padding:28px">
           <div class="modal-head" style="margin-bottom:16px">
-            <h3 id="global-search-title" style="font-size:1.35rem">TGPU Global Resource Index</h3>
+            <h3 id="global-search-title" style="font-size:1.35rem">${labels.search}</h3>
             <button type="button" id="search-modal-close" class="modal-close" aria-label="Close">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
             </button>
           </div>
           <div class="portfolio-search-box" style="margin-bottom:20px;width:100%">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="search" id="global-search-input" placeholder="Search across headquarters, academy, quran, hub & products..." aria-label="Global search index" style="font-size:1rem">
+            <input type="search" id="global-search-input" placeholder="${labels.search}" aria-label="${labels.search}" style="font-size:1rem">
           </div>
           <div id="global-search-results" style="max-height:360px;overflow-y:auto;display:grid;gap:10px">
             <!-- Results injected dynamically -->
@@ -385,15 +398,12 @@ document.documentElement.classList.add('js-ready');
     { title: "Learning Hub & Resources", category: "Knowledge Hub", url: "academy/learning-hub/index.html", desc: "Comprehensive guides on Malaysian heritage, fatwas, scholarship planners, and school calendars." },
     { title: "Arabic Literacy Portal", category: "Education & Learning", url: "academy/arabic/index.html", desc: "Interactive Arabic vocabulary and grammar learning resources." },
     { title: "Islamic Learning Modules", category: "Education & Learning", url: "academy/islamic-learning/index.html", desc: "Core curriculum and structured pedagogical resources." },
-    { title: "GCC Connect", category: "GCC & Enterprise", url: "https://connect.tgpugulf.com", desc: "Managed business-intake and partner qualification corridor for Malaysia and the GCC." },
-    { title: "MatchOS / GCC Match", category: "Business Matching", url: "https://match.tgpugulf.com", desc: "Structured commercial opportunity matching for distributor, buyer, and OEM/ODM needs." },
-    { title: "TEMAN Haramain", category: "Pilgrimage Safety", url: "https://teman.tgpu.my", desc: "Offline-ready senior Hajj and Umrah companion offering essential travel guidance." },
-    { title: "NIAGA Smart Retail", category: "Commerce & Ops", url: "https://niaga.tgpu.my", desc: "Practical smart-retail workspace for inventory, counter sales, and direct bank transfers." },
-    { title: "TGPU Optic", category: "Optical Retail", url: "https://optic.tgpu.my", desc: "Multilingual optical retail software demonstration and appointment scheduler." },
-    { title: "TGPU BAKES", category: "Bakery Operations", url: "https://bakes.tgpu.my", desc: "Interactive bakery storefront and custom-cake enquiry demo." },
-    { title: "Smart Community", category: "Neighbourhood Ops", url: "https://community.tgpu.my", desc: "Residential neighbourhood management demo for notices and resident engagement." },
-    { title: "TGPU Healthcare", category: "Clinical Operations", url: "https://healthcare.tgpu.tech", desc: "Compliance-conscious healthcare operations preview and clinic reception workflow." },
-    { title: "SATU by TGPU", category: "Micro-Seller Suite", url: "https://satu.tgpu.my", desc: "Local-first business utility suite for pricing, invoicing, and micro-sellers." },
+    ...Array.from(productCards, card => ({
+      title: card.dataset.title || '',
+      category: card.dataset.meta || '',
+      url: card.dataset.url || '',
+      desc: card.dataset.details || '',
+    })),
     { title: "GCC Market Entry", category: "Public Knowledge Hub", url: "https://gccmarketentry.me", desc: "Free educational hub helping Malaysian businesses research Saudi Arabia and GCC readiness." },
     { title: "TGPU Gulf Advisory", category: "Cross-Border Advisory", url: "https://tgpugulf.com", desc: "Independent Malaysia–GCC strategic advisory for Gulf market entry." },
     { title: "TGPU Innovator Labs", category: "Technology & Directory", url: "https://tgpu.tech", desc: "Engineering division and public software application directory." },
@@ -406,24 +416,31 @@ document.documentElement.classList.add('js-ready');
 
   function renderSearchResults(query) {
     if (!searchResultsContainer) return;
-    const q = query.trim().toLowerCase();
-    const filtered = searchIndexResources.filter(r => 
-      !q || r.title.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.category.toLowerCase().includes(q)
+    const q = normalize(query);
+    const filtered = searchIndexResources.filter(item =>
+      !q || normalize([item.title, item.desc, item.category, item.url].join(' ')).includes(q)
     );
+    searchResultsContainer.replaceChildren();
     if (filtered.length === 0) {
-      searchResultsContainer.innerHTML = `<p style="padding:16px;text-align:center;color:var(--ink-muted)">No matching resources found for "${query}".</p>`;
+      const empty = document.createElement('p');
+      empty.className = 'search-empty';
+      empty.textContent = labels.empty;
+      searchResultsContainer.append(empty);
       return;
     }
-    searchResultsContainer.innerHTML = filtered.map(item => `
-      <a href="${item.url}" class="search-result-item" style="display:block;padding:12px 16px;background:var(--bg-canvas);border:1px solid var(--border-hairline);border-radius:8px;transition:all 0.2s">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <strong style="font-size:0.98rem;color:var(--ink-primary)">${item.title}</strong>
-          <span style="font-size:0.75rem;padding:2px 8px;background:var(--bg-stone);border-radius:4px;color:var(--emerald);font-weight:600">${item.category}</span>
-        </div>
-        <p style="font-size:0.85rem;color:var(--ink-secondary);margin:0">${item.desc}</p>
-        <span style="font-size:0.78rem;color:var(--gold);font-weight:600;margin-top:4px;display:inline-block">${item.url} ↗</span>
-      </a>
-    `).join('');
+    filtered.forEach(item => {
+      const link = document.createElement('a');
+      link.href = item.url;
+      link.className = 'search-result-item';
+      const heading = document.createElement('strong');
+      heading.textContent = item.title;
+      const type = document.createElement('small');
+      type.textContent = item.category;
+      const desc = document.createElement('p');
+      desc.textContent = item.desc;
+      link.append(heading, type, desc);
+      searchResultsContainer.append(link);
+    });
   }
 
   function openGlobalSearch() {
@@ -449,10 +466,9 @@ document.documentElement.classList.add('js-ready');
     searchTrigger.className = 'btn btn-outline';
     searchTrigger.style.padding = '6px 10px';
     searchTrigger.style.fontSize = '0.85rem';
-    searchTrigger.setAttribute('aria-label', 'Open global search');
+    searchTrigger.setAttribute('aria-label', labels.search);
     searchTrigger.innerHTML = `
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <span style="display:none; @media(min-width:768px){display:inline}">Search</span>
     `;
     searchTrigger.addEventListener('click', openGlobalSearch);
     langSwitcher.after(searchTrigger);
@@ -465,23 +481,23 @@ document.documentElement.classList.add('js-ready');
     themeWidget.id = 'theme-switcher-widget';
     themeWidget.className = 'theme-switcher';
     themeWidget.innerHTML = `
-      <button type="button" id="theme-toggle-btn" class="theme-switcher-btn" aria-expanded="false" aria-label="Toggle theme appearance">
+      <button type="button" id="theme-toggle-btn" class="theme-switcher-btn" aria-expanded="false" aria-label="${labels.theme}" aria-controls="theme-menu">
         <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2m-4.22-7.78-1.42 1.42m-12.72 12.72-1.42 1.42"/></svg>
         <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         <svg class="theme-icon-device" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display:none"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
       </button>
       <div id="theme-menu" class="theme-menu" hidden>
-        <button type="button" class="theme-option" data-theme-val="light" aria-selected="false">
+        <button type="button" class="theme-option" data-theme-val="light" aria-pressed="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2m-4.22-7.78-1.42 1.42m-12.72 12.72-1.42 1.42"/></svg>
-          Light Mode
+          ${labels.light}
         </button>
-        <button type="button" class="theme-option" data-theme-val="dark" aria-selected="false">
+        <button type="button" class="theme-option" data-theme-val="dark" aria-pressed="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          Dark Mode
+          ${labels.dark}
         </button>
-        <button type="button" class="theme-option" data-theme-val="system" aria-selected="false">
+        <button type="button" class="theme-option" data-theme-val="system" aria-pressed="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-          System Default
+          ${labels.system}
         </button>
       </div>
     `;
@@ -494,7 +510,7 @@ document.documentElement.classList.add('js-ready');
     function updateThemeUI(pref) {
       themeOptions.forEach((opt) => {
         const val = opt.getAttribute('data-theme-val');
-        opt.setAttribute('aria-selected', val === pref ? 'true' : 'false');
+        opt.setAttribute('aria-pressed', val === pref ? 'true' : 'false');
       });
       const sunIcon = toggleBtn.querySelector('.theme-icon-sun');
       const moonIcon = toggleBtn.querySelector('.theme-icon-moon');
@@ -504,7 +520,7 @@ document.documentElement.classList.add('js-ready');
       deviceIcon.style.display = pref === 'system' ? 'block' : 'none';
     }
 
-    updateThemeUI(savedTheme);
+    updateThemeUI(theme?.mode || 'system');
 
     toggleBtn.addEventListener('click', () => {
       const isHidden = themeMenu.hidden;
@@ -515,12 +531,21 @@ document.documentElement.classList.add('js-ready');
     themeOptions.forEach((opt) => {
       opt.addEventListener('click', () => {
         const val = opt.getAttribute('data-theme-val');
-        localStorage.setItem('tgpu_theme', val);
-        applyTheme(val);
+        theme?.select(val);
         updateThemeUI(val);
         themeMenu.hidden = true;
         toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.focus();
       });
+    });
+
+    themeWidget.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !themeMenu.hidden) {
+        e.stopPropagation();
+        themeMenu.hidden = true;
+        toggleBtn.setAttribute('aria-expanded', 'false');
+        toggleBtn.focus();
+      }
     });
 
     document.addEventListener('click', (e) => {

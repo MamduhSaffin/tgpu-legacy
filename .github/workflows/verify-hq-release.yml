@@ -1,0 +1,28 @@
+name: HQ portfolio release validation
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: '1.4.5'
+      - run: bun install --frozen-lockfile
+      - run: npm run lint && node --check assets/corporate/theme-init.js && npm test
+      - run: python3 .github/scripts/verify-legacy-home.py && npm run build:worker
+      - run: npm install --prefix /tmp/tgpu-hq-qa playwright@1.56.1 --no-audit --no-fund
+      - run: node /tmp/tgpu-hq-qa/node_modules/playwright/cli.js install --with-deps chromium
+      - name: Verify three languages, six widths, search and theme choices
+        run: node tests/hq-browser.mjs
+        env:
+          PLAYWRIGHT_MODULE: /tmp/tgpu-hq-qa/node_modules/playwright
