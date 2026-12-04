@@ -25,7 +25,13 @@ async function newPage(width, colorScheme) {
 }
 async function assertWidth(page, width) {
   const actual=await page.evaluate(()=>document.documentElement.scrollWidth);
-  assert.ok(actual <= width + 1, [page.url(), width, actual].join(' width: '));
+  if (actual > width + 1) {
+    const overflow = await page.evaluate(() => Array.from(document.querySelectorAll('header, main, footer, div, section, form, select, h1, a, button'))
+      .map(el => ({className: el.className, width: el.clientWidth, scroll: el.scrollWidth, x: Math.round(el.getBoundingClientRect().right)}))
+      .filter(x => x.width && x.scroll > x.width + 1)
+      .slice(0, 25));
+    assert.fail([page.url(), width, actual, JSON.stringify(overflow)].join(' width: '));
+  }
 }
 try {
   const contrast = (fg,bg) => {

@@ -1883,3 +1883,22 @@ html[data-theme="dark"] .product-meta,
 html[data-theme="dark"] .eco-link,
 html[data-theme="dark"] .more-app-link strong { color: #9ce7be; }
 html[data-theme="dark"] .form-feedback { background: var(--bg-stone); }
+
+/* Native form controls can have different intrinsic minima in older Chromium. */
+.contact-grid > *, .enquiry-form > *, .form-row > *, .field,
+.field input, .field select, .field textarea, .footer-grid > * {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.field input, .field select, .field textarea { box-sizing: border-box; }
+@media (max-width: 599px) {
+  .contact-grid, .enquiry-form, .form-row, .field, .footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .enquiry-form .btn, .gov-panel .btn, .tgpu-growth .btn, .channel-row a {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    max-inline-size: 100%;
+  }
+  .hero-title, .section-title, .contact-grid, .footer-grid { overflow-wrap: anywhere; }
+}
