@@ -10,7 +10,7 @@ const HOST = '0.0.0.0';
 
 app.use((req, res, next) => {
   const reqPath = req.path.toLowerCase();
-  const blockedPrefixes = ['/.git', '/.github', '/node_modules', '/scripts', '/src'];
+  const blockedPrefixes = ['/.git', '/.github', '/node_modules', '/scripts', '/src', '/docs', '/tests', '/public', '/dist'];
   const blockedFiles = [
     '/server.js',
     '/package.json',
@@ -20,6 +20,8 @@ app.use((req, res, next) => {
     '/.env.example',
     '/cname',
     '/readme.md',
+    '/agents.md',
+    '/bun.lock',
   ];
 
   if (

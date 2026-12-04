@@ -9,7 +9,7 @@
 1. **TGPU Legacy (`https://tgpu.my`)**: Corporate HQ, unified flagship portfolio, executive leadership, and strategic partnership intake.
 2. **TGPU Digital Ecosystem (`https://os.tgpu.my`)**: Practical applications and solutions for individuals, communities, education, and Malaysian SMEs.
 3. **TGPU Innovator Labs (`https://tgpu.tech`)**: Advanced technology development, engineering incubation, industry operating systems, and public application directory.
-   - *Business OS (`https://tgpu.tech/business-os/`)*: Enterprise workflow foundation.
+   - *Business OS (`https://os.tgpu.tech/`)*: Enterprise workflow foundation.
 4. **TGPU Gulf Advisory (`https://tgpugulf.com`)**: Malaysia–GCC commercial advisory, market entry, distributor qualification, and international matchmaking.
    - *GulfOS (`https://os.tgpugulf.com`)*: Regional operations coordination workspace.
 5. **GCC Market Entry (`https://gccmarketentry.me`)**: Free educational knowledge hub providing source-first guidance for Malaysian businesses exploring Gulf expansion (zero paywalls).

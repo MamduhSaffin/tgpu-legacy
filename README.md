@@ -1,5 +1,11 @@
 # TGPU Legacy
 
+## Current corporate portfolio
+
+`https://tgpu.my/` is the unified TGPU Legacy HQ. The current site leads with practical digital products and Malaysia–GCC partnership pathways, with English, Bahasa Melayu and Arabic. The sections below describing family education and wellness are retained as historical project notes, not the active HQ positioning.
+
+Workers production is `tgpu-main`. Build through `npm run build:worker`; its allowlisted output is `dist/site`, not the repository root or the `public/` input folder. Preserve the existing Cloudflare custom domain, mail DNS and consent-based analytics. See [release handover](docs/RELEASE_HANDOVER.md).
+
 **TGPU Legacy** stands for **Tok Guru Pulau Ubi Legacy**.
 
 TGPU Legacy is a family legacy platform inspired by the values associated with Tok Guru Pulau Ubi. The project is being developed through two complementary branches:
