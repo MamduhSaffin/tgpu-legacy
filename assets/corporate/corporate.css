@@ -11,6 +11,7 @@
   --ink-on-dark: #f7f5ee;
   --ink-on-dark-muted: #cad8d0;
   --emerald: #064f33;
+  --emerald-ink: #064f33;
   --emerald-hover: #096643;
   --gold: #c69228;
   --gold-bright: #e2a413;
@@ -208,7 +209,7 @@ html[dir='rtl'] .scroll-progress {
   font-size: 1.15rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--emerald);
+  color: var(--emerald-ink);
   white-space: nowrap;
 }
 
@@ -251,7 +252,7 @@ html[dir='rtl'] .scroll-progress {
 
 .primary-nav a:hover,
 .primary-nav a[aria-current='true'] {
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .primary-nav a:hover::after,
@@ -291,7 +292,7 @@ html[dir='rtl'] .scroll-progress {
 }
 
 .lang-switcher a:hover {
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .lang-switcher a[aria-current='page'] {
@@ -318,7 +319,7 @@ html[dir='rtl'] .scroll-progress {
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
-  color: var(--emerald);
+  color: var(--emerald-ink);
   cursor: pointer;
 }
 
@@ -407,7 +408,7 @@ html[dir='rtl'] .mobile-drawer-panel {
 
 .drawer-nav a:hover {
   background: var(--bg-stone);
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 /* Buttons */
@@ -457,7 +458,7 @@ html[dir='rtl'] .mobile-drawer-panel {
 
 .btn-outline {
   background: transparent;
-  color: var(--emerald);
+  color: var(--emerald-ink);
   border-color: rgba(6, 79, 51, 0.28);
 }
 
@@ -577,7 +578,7 @@ html[lang='ar'] .section-kicker {
   gap: 8px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .hero-title {
@@ -588,7 +589,7 @@ html[lang='ar'] .section-kicker {
 }
 
 .hero-title span {
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .hero-lead {
@@ -774,7 +775,7 @@ html[dir='rtl'] .marquee-track {
   display: block;
   font-family: var(--font-display);
   font-size: 1.05rem;
-  color: var(--emerald);
+  color: var(--emerald-ink);
   margin-bottom: 4px;
 }
 
@@ -856,7 +857,7 @@ html[dir='rtl'] .marquee-track {
 .eco-index {
   font-family: var(--font-display);
   font-weight: 600;
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .eco-card h3 {
@@ -882,7 +883,7 @@ html[dir='rtl'] .marquee-track {
   gap: 12px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .eco-card-featured .eco-footer {
@@ -979,12 +980,12 @@ html[dir='rtl'] .marquee-track {
 }
 
 .filter-btn:hover {
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .filter-btn[aria-pressed='true'] {
   background: var(--bg-surface);
-  color: var(--emerald);
+  color: var(--emerald-ink);
   box-shadow: 0 2px 8px rgba(6, 40, 27, 0.08);
 }
 
@@ -1086,7 +1087,7 @@ html[dir='rtl'] .marquee-track {
   background: transparent;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--emerald);
+  color: var(--emerald-ink);
   min-height: 40px;
   cursor: pointer;
 }
@@ -1106,7 +1107,7 @@ html[dir='rtl'] .marquee-track {
 }
 
 .product-visit-link:hover {
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 /* Additional Verified Ecosystem Apps Strip */
@@ -1150,7 +1151,7 @@ html[dir='rtl'] .marquee-track {
 }
 
 .more-app-link:hover strong {
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 /* Technology & Innovation */
@@ -1243,7 +1244,7 @@ html[dir='rtl'] .marquee-track {
 .founder-role {
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 .founder-copy p {
@@ -1443,7 +1444,7 @@ html[dir='rtl'] .marquee-track {
   border-radius: var(--radius-sm);
   background: #eaf5ef;
   border: 1px solid rgba(6, 79, 51, 0.24);
-  color: var(--emerald);
+  color: var(--emerald-ink);
   font-size: 0.9rem;
 }
 
@@ -1748,6 +1749,7 @@ html[data-theme="dark"] {
   --ink-on-dark: #f7f5ee;
   --ink-on-dark-muted: #cad8d0;
   --emerald: #0b6b45;
+  --emerald-ink: #9ce7be;
   --emerald-hover: #0e8557;
   --gold: #d4a337;
   --gold-bright: #f0b924;
@@ -1827,7 +1829,7 @@ html[dir="rtl"] .theme-option {
 .theme-option:hover,
 .theme-option[aria-selected="true"] {
   background: var(--bg-stone);
-  color: var(--emerald);
+  color: var(--emerald-ink);
 }
 
 /* Keep the logo, language, appearance and navigation controls usable on phones. */
@@ -1880,3 +1882,4 @@ html[data-theme="dark"] .product-visit-link,
 html[data-theme="dark"] .product-meta,
 html[data-theme="dark"] .eco-link,
 html[data-theme="dark"] .more-app-link strong { color: #9ce7be; }
+html[data-theme="dark"] .form-feedback { background: var(--bg-stone); }

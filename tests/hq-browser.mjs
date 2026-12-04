@@ -28,6 +28,10 @@ async function assertWidth(page, width) {
   assert.ok(actual <= width + 1, [page.url(), width, actual].join(' width: '));
 }
 try {
+  const contrast = (fg,bg) => {
+    const lumi = v => (v.trim().match(/^[#]([0-9a-f]{6})$/i)[1].match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4)).reduce((r,x,i)=>r+x*[.2126,.7152,.0722][i],0);
+    const f=lumi(fg), b=lumi(bg);return (Math.max(f,b)+.05)/(Math.min(f,b)+.05);
+  };
   for (const lang of ['en','ms','ar']) for (const width of [320,360,390,768,1024,1440]) {
     const mode = width % 2 === 0 && width !== 390 && width !== 1024 ? 'dark' : 'light';
     const {page,errors,failures}=await newPage(width, mode);
@@ -47,6 +51,9 @@ try {
     await page.locator('[data-theme-val=dark]').click();
     await page.reload({waitUntil:'load'});
     assert.equal(await page.locator('html').getAttribute('data-theme'),'dark');
+    const colors = await page.locator('html').evaluate(el => ['--ink-primary','--emerald-ink','--bg-canvas'].map(name => getComputedStyle(el).getPropertyValue(name)));
+    assert.ok(contrast(colors[0],colors[2])>=4.5 && contrast(colors[1],colors[2])>=4.5);
+
     await page.locator('#theme-toggle-btn').click();
     await page.locator('[data-theme-val=light]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
