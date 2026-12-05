@@ -1528,14 +1528,15 @@ function buildHead({ lang, title, description, canonical, ogLocale, urlFile }) {
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:url" content="${canonical}">
   <meta property="og:locale" content="${ogLocale}">
-  <meta property="og:image" content="https://tgpu.my/assets/corporate/tgpu-legacy-og.png">
+  <meta property="og:image" content="https://tgpu.my/assets/corporate/tgpu-legacy-homepage-v1.jpg">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="TGPU Legacy — Connecting Markets. Building Technology. Creating Opportunities.">
+  <meta property="og:image:alt" content="TGPU Legacy public corporate homepage">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
-  <meta name="twitter:image" content="https://tgpu.my/assets/corporate/tgpu-legacy-og.png">
+  <meta name="twitter:image" content="https://tgpu.my/assets/corporate/tgpu-legacy-homepage-v1.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   ${buildFontsLink(lang)}
