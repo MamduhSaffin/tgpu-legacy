@@ -22,7 +22,7 @@ class Page(HTMLParser):
 
 
 logo = "assets/corporate/tgpu-legacy-logo.png"
-og_image = "assets/corporate/tgpu-legacy-og.png"
+og_image = "assets/corporate/tgpu-legacy-homepage-v1.jpg"
 favicon = "assets/tgpu-legacy-favicon.png"
 portrait = "assets/corporate/founder-portrait.webp"
 site = "https://tgpu.my/"
@@ -70,7 +70,8 @@ for home, language, suffix, privacy in (
         for attrs in page.attributes("meta")
     }
     assert metadata["og:site_name"] == "TGPU Legacy", home
-    assert metadata["og:image"] == site + og_image, home
+    assert metadata["og:image"] == metadata["twitter:image"] == site + og_image, home
+    assert metadata["og:image:type"] == "image/jpeg", home
     links = page.attributes("link")
     canonical, = [attrs["href"] for attrs in links if attrs.get("rel") == "canonical"]
     assert canonical == (site if language == "en" else site + language), home
@@ -114,6 +115,9 @@ for privacy_page in ("privacy.html", "privacy-ms.html", "privacy-ar.html"):
     p = Page(Path(privacy_page))
     assert len(p.attributes("h1")) == 1 and len(p.attributes("footer")) == 1, privacy_page
     print(f"PASS {privacy_page}: legal & privacy page validated")
+
+share = Path(og_image).read_bytes()
+assert share.startswith(b"\xff\xd8") and share.endswith(b"\xff\xd9"), og_image
 
 for image in (logo, favicon):
     data = Path(image).read_bytes()
