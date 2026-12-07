@@ -1,4 +1,5 @@
 import { cp, mkdir, readdir, rm, writeFile } from 'node:fs/promises';
+import { alignWorkerSeo } from './align-worker-seo.mjs';
 import { posthogConfigScript } from '../src/posthog-config.mjs';
 
 const output = new URL('../dist/site/', import.meta.url);
@@ -18,6 +19,8 @@ for (const entry of await readdir(root, { withFileTypes: true })) {
     filter: source => !/\/\.(env|git)(?:[./]|$)/.test(source),
   });
 }
+
+await alignWorkerSeo(output);
 
 const isPreview = process.env.WORKERS_CI === '1' && process.env.WORKERS_CI_BRANCH !== 'main';
 await writeFile(new URL('posthog-config.js', output), posthogConfigScript(isPreview ? {} : process.env));
