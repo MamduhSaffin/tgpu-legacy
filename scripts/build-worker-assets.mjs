@@ -5,9 +5,9 @@ import { posthogConfigScript } from '../src/posthog-config.mjs';
 const output = new URL('../dist/site/', import.meta.url);
 const root = new URL('../', import.meta.url);
 const publicDirectories = new Set([
-  'academy', 'assets', 'company-profile', 'founder', 'gulf', 'search', 'support', 'wellness',
+  'academy', 'assets', 'b2b', 'company-profile', 'founder', 'gulf', 'search', 'support', 'wellness',
 ]);
-const publicFiles = /^(?:[a-z-]+\.html|robots\.txt|sitemap(?:-community)?\.xml)$/;
+const publicFiles = /^(?:_redirects|[a-z-]+\.html|robots\.txt|sitemap(?:-community)?\.xml)$/;
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
