@@ -1,0 +1,12 @@
+# Exact legacy URLs found in the public HQ scholarship planner source.
+/academy/learning-hub/school-scholarship-planner.html.html /academy/learning-hub/school-scholarship-planner 301
+/academy/learning-hub/school-scholarship-planner.html-en.html /academy/learning-hub/school-scholarship-planner-en 301
+/academy/learning-hub/school-scholarship-planner.html-ar.html /academy/learning-hub/school-scholarship-planner-ar 301
+
+# Permanent public portfolio canonical.
+/b2b /b2b/ 301
+
+# Keep the three existing café translations, and consolidate known .html aliases.
+/academy/learning-hub/malaysia-cafes-popular-places.html /academy/learning-hub/malaysia-cafes-popular-places 301
+/academy/learning-hub/malaysia-cafes-popular-places-en.html /academy/learning-hub/malaysia-cafes-popular-places-en 301
+/academy/learning-hub/malaysia-cafes-popular-places-ar.html /academy/learning-hub/malaysia-cafes-popular-places-ar 301
