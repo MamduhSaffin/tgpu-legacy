@@ -71,4 +71,7 @@ for suffix, locale in ((".html.html", ""), (".html-en.html", "-en"), (".html-ar.
     source = HUB + "school-scholarship-planner" + suffix
     expected = HUB + "school-scholarship-planner" + locale
     assert redirects[source] == expected and expected not in redirects and ORIGIN + expected in pages
-print(f"Verified {len(pages)} unique indexable sitemap entries, seven reciprocal hreflang sets, B2B, four exact aliases and excluded access.")
+for suffix in ("", "-en", "-ar"):
+    expected = HUB + "malaysia-cafes-popular-places" + suffix
+    assert redirects[expected + ".html"] == expected and expected not in redirects and ORIGIN + expected in pages
+print(f"Verified {len(pages)} unique indexable sitemap entries, seven reciprocal hreflang sets, B2B, seven exact aliases and excluded access.")
